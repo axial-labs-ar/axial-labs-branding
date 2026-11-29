@@ -237,7 +237,9 @@ a { color: inherit; }
 .spec .scan-l { display: none; }
 .spec .fx-medicion .scan-l { display: block; }
 .specs.fx { grid-template-columns: repeat(5, 1fr); }
-.fx-mutacion .hl { text-align: center; text-underline-offset: .08em; }
+.fx-mutacion .hl { position: relative; }
+.fx-mutacion .hl.is-mut { color: transparent; }
+.fx-mutacion .mut { position: absolute; left: 50%; bottom: 0; transform: translateX(-50%); line-height: inherit; color: var(--axial-bone); text-underline-offset: .08em; white-space: nowrap; pointer-events: none; }
 .specs.fx .spec { height: 220px; }
 @keyframes rise { from { transform: translateY(105%); } }
 .h-hero .bottom { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; }
@@ -646,19 +648,23 @@ function applyFx(HH, L, now) {
       L.n.style.color = `rgba(244, 242, 236, ${(1 - 0.45 * g).toFixed(3)})`;
       break;
     case 'mutacion': {
+      // La letra original (Sora) queda invisible ocupando su lugar; la versión mutada se dibuja
+      // encima en una capa absoluta, así otras fuentes no cambian el alto de la línea (sin jitter).
       if (L.c === '\u00a0') break;
       const on = g > 0.5;
       if (on && now - (L.t || 0) > 110) {
         L.t = now;
-        if (!L.bw) { L.bw = L.n.offsetWidth; L.n.style.width = L.bw + 'px'; }
+        if (!L.mut) {
+          L.mut = document.createElement('span');
+          L.mut.className = 'mut'; L.mut.setAttribute('aria-hidden', 'true'); L.mut.textContent = L.c;
+          L.n.appendChild(L.mut); L.n.classList.add('is-mut');
+        }
         let k; do { k = (Math.random() * MUTATIONS.length) | 0; } while (k === L.k && MUTATIONS.length > 1);
         L.k = k;
-        Object.assign(L.n.style, MUT_RESET, MUTATIONS[k]);
-      } else if (!on && L.k !== undefined) {
+        Object.assign(L.mut.style, MUT_RESET, MUTATIONS[k]);
+      } else if (!on && L.mut) {
         L.k = undefined;
-        Object.assign(L.n.style, MUT_RESET);
-        L.n.style.width = ''; L.bw = 0;
-        L.n.style.fontWeight = F.base;
+        L.mut.remove(); L.mut = null; L.n.classList.remove('is-mut');
       }
       break;
     }
