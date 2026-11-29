@@ -1,0 +1,789 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Santiago Roa · ingeniero de software</title>
+<meta name="description" content="Ocho años construyendo producto en PedidosYa, Mercado Libre y más. Ahora, por cuenta propia con Axial Labs." />
+<meta name="robots" content="noindex, nofollow" />
+<meta property="og:title" content="Santiago Roa · ingeniero de software" />
+<meta property="og:description" content="Ocho años construyendo producto en empresas que usás todos los días." />
+<meta name="theme-color" content="#0A0A0B" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,100..900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Chivo:wght@100..900&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@100..800&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&display=swap" rel="stylesheet" />
+<style>
+/* ==========================================================================
+   Tokens (subset of tokens/build/tokens.css)
+   ========================================================================== */
+:root {
+  --axial-black: #0A0A0B;
+  --axial-bone: #F4F2EC;
+  --axial-voltage: #C6F24E;
+  --axial-ion: #3D5BFF;
+  --graphite-900: #0A0A0B;
+  --graphite-800: #1A1B1E;
+  --graphite-700: #26282D;
+  --graphite-600: #3A3D44;
+  --graphite-500: #5A5E68;
+  --graphite-400: #878C97;
+  --graphite-300: #B5B9C2;
+  --graphite-200: #D8DAE0;
+  --font-display: 'Inter Display', 'Inter', system-ui, sans-serif;
+  --font-body: 'Inter', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+  --ease-out: cubic-bezier(.2, 0, 0, 1);
+
+  /* EXPLORACIÓN · fuera de paleta, solo para la opción "tinte de marca" */
+  --ext-pedidosya: #FA0050;
+  --ext-mercadolibre: #FFE600;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; }
+body { background: var(--graphite-800); color: var(--axial-bone); font-family: var(--font-body); -webkit-font-smoothing: antialiased; overflow: hidden; }
+.mono { font-family: var(--font-mono); }
+.dim { color: var(--graphite-400); }
+a { color: inherit; }
+
+/* ==========================================================================
+   Board chrome
+   ========================================================================== */
+.tb {
+  position: fixed; inset: 0 0 auto 0; height: 44px; z-index: 10;
+  display: flex; align-items: center; gap: 16px; padding: 0 16px;
+  background: var(--graphite-900); border-bottom: 1px solid var(--graphite-700); font-size: 12px;
+}
+.tb .logo { width: 20px; height: 20px; }
+.tb .crumb { font-family: var(--font-mono); color: var(--graphite-400); }
+.tb .crumb b { color: var(--axial-bone); font-weight: 500; }
+.tb .sp { flex: 1; }
+.btn {
+  background: none; border: 1px solid var(--graphite-700); color: var(--graphite-300); white-space: nowrap;
+  font-family: var(--font-mono); font-size: 11px; padding: 4px 8px; border-radius: 4px; cursor: pointer;
+}
+.btn:hover { color: var(--axial-bone); border-color: var(--graphite-500); }
+.btn.on { color: var(--axial-bone); border-color: var(--graphite-300); }
+.zoom { display: flex; gap: 4px; }
+
+.side {
+  position: fixed; top: 44px; bottom: 0; left: 0; width: 232px; z-index: 9; overflow: auto;
+  background: var(--graphite-900); border-right: 1px solid var(--graphite-700); padding: 16px 0; font-size: 12px;
+}
+.side h6 { font-family: var(--font-mono); font-weight: 400; font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--graphite-400); padding: 0 16px 8px; }
+.side a { display: flex; gap: 8px; align-items: center; padding: 6px 16px; color: var(--graphite-300); text-decoration: none; }
+.side a:hover { background: var(--graphite-800); color: var(--axial-bone); }
+.side a.sub { padding-left: 36px; }
+.side .ic { width: 10px; height: 10px; border: 1px solid currentColor; flex: none; }
+.side .ic.m { width: 7px; height: 11px; }
+.side hr { border: 0; border-top: 1px solid var(--graphite-700); margin: 12px 0; }
+.side p { padding: 0 16px; color: var(--graphite-400); line-height: 1.6; }
+
+.canvas {
+  position: fixed; top: 44px; left: 232px; right: 0; bottom: 0; overflow: auto;
+  background-color: var(--graphite-800);
+  background-image: radial-gradient(var(--graphite-700) 1px, transparent 1px); background-size: 24px 24px;
+}
+.board { zoom: var(--z, 1); padding: 96px; width: max-content; }
+
+.cover {
+  width: 1544px; background: var(--axial-black); border: 1px solid var(--graphite-600);
+  padding: 64px; display: grid; grid-template-columns: 1.3fr 1fr; gap: 64px; position: relative; margin-bottom: 160px;
+}
+.cover .k { font-family: var(--font-mono); font-size: 12px; color: var(--graphite-400); margin-bottom: 24px; }
+.cover h1 { font-family: var(--font-display); font-size: 72px; font-weight: 600; letter-spacing: -.035em; line-height: 1; }
+.cover h1 + p { margin-top: 24px; font-size: 18px; color: var(--graphite-300); line-height: 1.5; max-width: 52ch; }
+.cover dl { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; align-content: end; }
+.cover dt { font-family: var(--font-mono); font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--graphite-400); margin-bottom: 8px; }
+.cover dd { font-size: 14px; line-height: 1.5; color: var(--graphite-200); }
+.cover dd s { color: var(--graphite-400); }
+.cover .ruler { position: absolute; left: 64px; right: 64px; bottom: 24px; height: 8px; background-image: linear-gradient(to right, var(--graphite-600) 1px, transparent 1px); background-size: 24px 8px; }
+.cover .ruler::after { content: ''; position: absolute; left: 0; top: 0; width: 1px; height: 16px; background: var(--axial-voltage); }
+
+.dir { margin-bottom: 160px; scroll-margin-top: 48px; }
+.dir-head {
+  width: 1544px; display: grid; grid-template-columns: 220px 1.3fr 1fr 1fr; gap: 40px;
+  border-top: 1px solid var(--graphite-600); padding-top: 24px; margin-bottom: 48px;
+}
+.dir-letter { font-family: var(--font-display); font-size: 96px; font-weight: 600; line-height: .85; letter-spacing: -.04em; white-space: nowrap; }
+.dir-letter span { color: var(--graphite-400); }
+.dir-head h2 { font-family: var(--font-display); font-size: 40px; font-weight: 600; letter-spacing: -.025em; line-height: 1.1; display: flex; align-items: center; gap: 16px; }
+.dir-head .tag { font-family: var(--font-mono); font-size: 11px; font-weight: 400; letter-spacing: 0; border: 1px solid var(--axial-voltage); color: var(--axial-voltage); padding: 4px 8px; border-radius: 4px; }
+.dir-head p { margin-top: 16px; font-size: 15px; line-height: 1.6; color: var(--graphite-300); }
+.dir-head h3 { font-family: var(--font-mono); font-size: 11px; font-weight: 400; letter-spacing: .06em; text-transform: uppercase; color: var(--graphite-400); margin-bottom: 12px; }
+.dir-head ul { list-style: none; font-size: 14px; line-height: 1.5; color: var(--graphite-200); }
+.dir-head li { padding: 8px 0; border-top: 1px solid var(--graphite-700); display: flex; gap: 12px; }
+.dir-head li b { font-family: var(--font-mono); font-weight: 400; color: var(--graphite-400); font-size: 11px; padding-top: 3px; flex: none; }
+.opts { margin-top: 24px; display: grid; gap: 12px; }
+.opt { display: flex; gap: 12px; align-items: baseline; font-size: 12px; color: var(--graphite-400); line-height: 1.5; }
+
+.frames { display: flex; gap: 64px; align-items: flex-start; }
+.flabel { font-family: var(--font-mono); font-size: 12px; color: var(--graphite-400); margin-bottom: 8px; display: flex; justify-content: space-between; gap: 24px; }
+.flabel span:last-child { color: var(--graphite-300); }
+.fwrap { position: relative; outline: 1px solid var(--graphite-600); }
+.fwrap:hover { outline-color: var(--axial-ion); }
+.hint {
+  position: absolute; z-index: 7; right: 12px; bottom: 88px; pointer-events: none;
+  font-family: var(--font-mono); font-size: 12px; color: var(--graphite-300);
+  background: var(--graphite-800); border: 1px solid var(--graphite-600); border-radius: 4px; padding: 4px 8px;
+  transition: opacity .4s var(--ease-out);
+}
+.fwrap.used .hint { opacity: 0; }
+
+.stills-label { width: 1544px; margin: 96px 0 16px; border-top: 1px solid var(--graphite-700); padding-top: 16px; display: flex; justify-content: space-between; font-family: var(--font-mono); font-size: 12px; color: var(--graphite-400); }
+.stills { display: grid; grid-template-columns: repeat(4, 368px); gap: 24px; }
+.still-wrap { width: 368px; height: 224px; overflow: hidden; outline: 1px solid var(--graphite-600); }
+.still-wrap .proto { transform: scale(.32857); transform-origin: 0 0; scroll-snap-type: none; }
+.h-hero, .h-sec, .h-grp, .h-out { scroll-snap-align: start; }
+.still-cap { margin-top: 8px; font-size: 13px; color: var(--graphite-300); line-height: 1.5; }
+.still-cap b { font-family: var(--font-mono); font-weight: 400; font-size: 11px; color: var(--graphite-400); margin-right: 8px; }
+
+/* ==========================================================================
+   Prototype · shared
+   ========================================================================== */
+.proto {
+  scroll-snap-type: y mandatory;
+  position: relative; width: 1120px; height: 680px; overflow-y: auto; overflow-x: hidden;
+  container-type: size; background: var(--axial-black); scrollbar-width: none;
+}
+.proto::-webkit-scrollbar { display: none; }
+.proto.m { width: 360px; height: 720px; }
+.ov { position: sticky; top: 0; height: 0; z-index: 6; pointer-events: none; }
+.chip { display: inline-block; font-family: var(--font-mono); font-size: 11px; line-height: 1; border: 1px solid var(--graphite-600); border-radius: 4px; padding: 4px 8px; margin: 0 4px 4px 0; }
+.lbl { display: block; font-family: var(--font-mono); font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--graphite-400); margin-bottom: 8px; }
+
+/* ---------- Instrument HUD (from A) ---------- */
+.hud { position: absolute; left: 0; top: 0; width: 100cqw; height: 100cqh; }
+.hud .bar {
+  position: absolute; top: 0; left: 0; right: 0; height: 56px; display: flex; align-items: center; gap: 12px; padding: 0 6cqw;
+  background: var(--axial-black); border-bottom: 1px solid var(--graphite-700); font-size: 13px;
+}
+.hud .bar .sp { flex: 1; }
+.mk { font-family: var(--font-mono); font-size: 11px; border: 1px solid var(--graphite-500); padding: 2px 4px; }
+.hud .read { font-family: var(--font-mono); font-size: 12px; color: var(--graphite-400); display: flex; gap: 24px; }
+.hud .read b { font-weight: 500; color: var(--axial-voltage); }
+.hud .cta-s { font-family: var(--font-mono); font-size: 12px; text-decoration: none; pointer-events: auto; }
+.hud .cta-s::first-letter { color: var(--axial-voltage); }
+.hud .foot { position: absolute; left: 0; right: 0; bottom: 0; height: 76px; background: var(--axial-black); border-top: 1px solid var(--graphite-700); }
+.axis { position: absolute; left: 6cqw; right: 6cqw; top: 6px; height: 64px; }
+.axis .line { position: absolute; left: 0; right: 0; top: 30px; height: 1px; background: var(--graphite-400); transform-origin: left; animation: draw 1.4s var(--ease-out) both .2s; }
+@keyframes draw { from { transform: scaleX(0); } }
+.axis .tk { position: absolute; top: 30px; width: 1px; height: 5px; background: var(--graphite-600); }
+.axis .tk.maj { height: 12px; background: var(--graphite-400); }
+.axis .yr { position: absolute; top: 46px; font-family: var(--font-mono); font-size: 11px; color: var(--graphite-400); transform: translateX(-50%); }
+.axis .band { position: absolute; top: 20px; height: 4px; background: var(--graphite-700); transition: background .3s var(--ease-out); }
+.axis .band span { position: absolute; bottom: 8px; left: 0; font-family: var(--font-mono); font-size: 11px; color: var(--graphite-500); white-space: nowrap; transition: color .3s; }
+.axis .band.on { background: var(--axial-bone); }
+.axis .band.on span { color: var(--axial-bone); }
+.axis .bgrp { position: absolute; top: 0; height: 30px; }
+.axis .bgrp-l { position: absolute; top: 0; left: 0; font-family: var(--font-mono); font-size: 11px; color: var(--graphite-500); white-space: nowrap; transition: color .3s; }
+.axis .bgrp-br { position: absolute; left: 0; right: 2px; top: 14px; height: 4px; border: 1px solid var(--graphite-600); border-bottom: 0; transition: border-color .3s; }
+.axis .bgrp.on .bgrp-l { color: var(--axial-bone); }
+.axis .bgrp.on .bgrp-br { border-color: var(--graphite-300); }
+.axis .bgrp.on .band.sub { background: var(--graphite-500); }
+.axis .bgrp .band.sub.on { background: var(--axial-bone); }
+.row { cursor: crosshair; transition: background-color .3s var(--ease-out); }
+.row:hover { background: var(--graphite-800); }
+.axis .cur { position: absolute; top: 4px; height: 40px; width: 1px; background: var(--axial-voltage); }
+.axis .cur::before { content: ''; position: absolute; top: -4px; left: -3px; width: 7px; height: 7px; background: var(--axial-voltage); }
+.axis .now { position: absolute; top: 46px; font-family: var(--font-mono); font-size: 11px; color: var(--axial-voltage); }
+
+/* ---------- Scale sections (from B) ---------- */
+.h-hero, .h-sec, .h-grp, .h-out { padding: calc(56px + 8cqh) 6cqw calc(76px + 6cqh); }
+.h-hero { min-height: 100cqh; display: flex; flex-direction: column; justify-content: space-between; gap: 4cqh; }
+.h-hero .top { display: flex; justify-content: space-between; gap: 16px; font-family: var(--font-mono); font-size: 12px; color: var(--graphite-400); }
+.big { font-family: var(--font-display); font-size: calc(var(--bs, 17cqw) * var(--fsc, 1)); font-weight: 600; letter-spacing: -.05em; line-height: .86; }
+.big { position: relative; white-space: nowrap; }
+.big .ln { position: relative; display: block; overflow: hidden; padding: .22em 0 .2em; margin: -.22em 0 -.16em; }
+.big .ln > span { display: block; animation: rise 1.1s var(--ease-out) both; }
+.big .ln:nth-child(2) > span { animation-delay: .12s; }
+.big .hl { display: inline-block; }
+
+/* Hero · scan line drives per-letter weight */
+.h-hero { position: relative; overflow: hidden; }
+.scan { position: absolute; top: -4%; bottom: 4%; left: 0; width: 1px; background: var(--axial-voltage); pointer-events: none; opacity: 0; animation: fadein .6s var(--ease-out) 1s forwards; }
+@keyframes fadein { to { opacity: .8; } }
+.scan-l { position: absolute; top: -18px; left: 6px; font-family: var(--font-mono); font-size: 11px; font-weight: 400; letter-spacing: .06em; color: var(--axial-voltage); white-space: nowrap; }
+
+/* Scan effects */
+.fx-contorno .hl { color: transparent; -webkit-text-stroke: 1px var(--graphite-300); }
+.fx-lupa .hl { transform-origin: 50% 80%; }
+.fx-calibracion .hl, .fx-cruce .hl { min-width: .3em; text-align: center; }
+.fx-fantasma .hl { position: relative; }
+.fx-fantasma .hl::after { content: attr(data-g); position: absolute; left: 50%; top: 52%; transform: translate(-50%, -50%); font-family: var(--font-mono); font-weight: 400; font-size: .5em; color: var(--axial-voltage); opacity: var(--o, 0); pointer-events: none; }
+.fx-mono .hl { text-align: center; }
+.scan::after { content: ''; position: absolute; top: -4px; left: -3px; width: 7px; height: 7px; background: var(--axial-voltage); }
+
+/* Hero name fonts (exploración: fuera del sistema tipográfico de Axial) */
+.big .hl { font-weight: inherit; }
+
+/* Font specimen grid */
+.specs-label { width: 1544px; margin: 0 0 16px; display: flex; justify-content: space-between; font-family: var(--font-mono); font-size: 12px; color: var(--graphite-400); }
+.specs { width: 1544px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; margin-bottom: 64px; }
+.spec { position: relative; background: var(--axial-black); outline: 1px solid var(--graphite-600); height: 200px; padding: 20px; overflow: hidden; cursor: pointer; display: flex; flex-direction: column; justify-content: space-between; transition: outline-color .3s var(--ease-out); }
+.spec:hover { outline-color: var(--axial-ion); }
+.spec.sel { outline: 1px solid var(--axial-voltage); }
+.spec .meta { display: flex; justify-content: space-between; gap: 12px; font-family: var(--font-mono); font-size: 11px; color: var(--graphite-400); }
+.spec .meta b { font-weight: 500; color: var(--axial-bone); }
+.spec.sel .meta b::before { content: '● '; color: var(--axial-voltage); }
+.spec-name { position: relative; font-size: calc(44px * var(--fsc, 1)); overflow: visible; line-height: 1; white-space: nowrap; }
+.spec-name .hl { display: inline-block; }
+.spec .axes { font-family: var(--font-mono); font-size: 11px; color: var(--graphite-500); }
+.spec .scan-l { display: none; }
+.spec .fx-medicion .scan-l { display: block; }
+.specs.fx { grid-template-columns: repeat(5, 1fr); }
+.fx-mutacion .hl { text-align: center; text-underline-offset: .08em; }
+.specs.fx .spec { height: 220px; }
+@keyframes rise { from { transform: translateY(105%); } }
+.h-hero .bottom { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; }
+.lead { font-size: max(15px, 2cqw); line-height: 1.35; max-width: 30ch; letter-spacing: -.01em; }
+
+.marq { border-block: 1px solid var(--graphite-700); overflow: hidden; white-space: nowrap; padding: 2.4cqh 0; }
+.marq-in { display: inline-block; animation: marq 38s linear infinite; font-family: var(--font-display); font-weight: 600; font-size: max(22px, 3.6cqw); letter-spacing: -.02em; color: var(--graphite-500); }
+.marq-in em { font-style: normal; color: var(--axial-voltage); margin: 0 .6em; font-family: var(--font-mono); font-weight: 400; font-size: .5em; vertical-align: middle; }
+@keyframes marq { to { transform: translateX(-50%); } }
+
+.h-sec { min-height: 100cqh; display: flex; flex-direction: column; justify-content: space-between; gap: 5cqh; border-top: 1px solid var(--graphite-700); transition: background-color .6s var(--ease-out), color .6s var(--ease-out); }
+.h-meta { display: flex; gap: 3cqw; flex-wrap: wrap; font-family: var(--font-mono); font-size: 12px; color: var(--graphite-400); }
+.h-meta b { font-weight: 500; color: var(--axial-voltage); }
+.nm { position: relative; overflow: hidden; font-family: var(--font-display); font-weight: 700; font-size: var(--fs); letter-spacing: -.045em; line-height: .9; white-space: nowrap; padding-bottom: .05em; cursor: crosshair; }
+.nm .ch { display: inline-block; transform: translateY(calc((1 - clamp(0, var(--r, 0) * 1.7 - var(--i) * .045, 1)) * 108%)); }
+.nm .base { color: transparent; -webkit-text-stroke: 1px var(--graphite-400); }
+.nm .lens {
+  position: absolute; inset: 0; color: var(--axial-bone); pointer-events: none;
+  -webkit-mask-image: radial-gradient(circle var(--lr, 16cqw) at var(--mx, 30%) var(--my, 50%), #000 97%, transparent 100%);
+          mask-image: radial-gradient(circle var(--lr, 16cqw) at var(--mx, 30%) var(--my, 50%), #000 97%, transparent 100%);
+}
+.scale-l { margin-top: 2cqh; font-size: max(15px, 1.7cqw); color: var(--graphite-300); letter-spacing: -.01em; }
+.panel { display: grid; grid-template-columns: 1.1fr 1.3fr 1fr .9fr; border-top: 1px solid var(--graphite-700); }
+.panel > div { padding: 2.4cqh 16px 0 0; opacity: clamp(0, calc(var(--r, 0) * 2 - 1), 1); }
+.panel .v { font-size: 14px; line-height: 1.45; }
+
+/* Grouped earlier companies */
+.h-grp { border-top: 1px solid var(--graphite-700); }
+.h-grp .h-meta { margin-bottom: 4cqh; }
+.row { display: grid; grid-template-columns: 1fr minmax(240px, 34cqw); gap: 4cqw; align-items: end; padding: 3.2cqh 0; border-top: 1px solid var(--graphite-700); }
+.row .nm { --fs: 7.4cqw; }
+.row .info { font-size: 14px; line-height: 1.5; opacity: clamp(0, calc(var(--r, 0) * 2 - .6), 1); }
+.row .info .mono { font-size: 12px; color: var(--graphite-400); display: block; margin-bottom: 6px; }
+.row .info p { margin-bottom: 8px; }
+
+.h-out { min-height: 100cqh; border-top: 1px solid var(--graphite-700); display: flex; flex-direction: column; justify-content: space-between; gap: 4cqh; }
+/* Cierre al estilo de la home de Axial: eyebrow mono, titular declarativo, CTAs mono, eje voltage */
+.h-out { position: relative; }
+.h-out > div:not(.out-foot) { margin: auto 0; }
+.h-out { padding-top: calc(56px + 4cqh); }  /* = gap del flex, así el bloque queda centrado entre barra y pie */
+.out-axis { position: absolute; left: 3cqw; top: calc(56px + 8cqh); bottom: calc(76px + 6cqh); width: 1px; background: var(--axial-voltage); opacity: .8; }
+.out-axis::before { content: ''; position: absolute; top: 0; left: -3px; width: 7px; height: 7px; background: var(--axial-voltage); }
+.eyebrow { font-family: var(--font-mono); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--graphite-400); }
+.h-out h2 { margin-top: 0; font-family: var(--font-display); font-size: max(32px, 6cqw); font-weight: 600; letter-spacing: -.02em; line-height: 1; text-wrap: balance; }
+.h-out p { margin-top: 3cqh; color: var(--graphite-300); font-size: max(15px, 1.7cqw); line-height: 1.5; max-width: 52ch; }
+.ctas { margin-top: 4cqh; display: flex; gap: 16px; flex-wrap: wrap; }
+.btn-primary, .btn-ghost { font-family: var(--font-mono); font-size: 12px; font-weight: 500; letter-spacing: .06em; text-transform: uppercase; padding: 12px 24px; text-decoration: none; transition: background .3s var(--ease-out), color .3s var(--ease-out), border-color .3s var(--ease-out); }
+.btn-primary { color: var(--axial-voltage); border: 1px solid var(--axial-voltage); }
+.btn-primary:hover { background: var(--axial-voltage); color: var(--axial-black); }
+.btn-ghost { color: var(--graphite-300); border: 1px solid var(--graphite-700); }
+.btn-ghost:hover { border-color: var(--graphite-500); color: var(--axial-bone); }
+.out-foot { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; border-top: 1px solid var(--graphite-700); padding-top: 2cqh; font-family: var(--font-mono); font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--graphite-400); }
+.cta { display: inline-flex; gap: 12px; align-items: center; padding: 16px 20px; text-decoration: none; border: 1px solid var(--axial-bone); font-size: 15px; transition: background .3s var(--ease-out), color .3s var(--ease-out); }
+.cta i { font-style: normal; color: var(--axial-voltage); transition: transform .3s var(--ease-out); }
+.cta:hover { background: var(--axial-bone); color: var(--axial-black); }
+.cta:hover i { color: var(--axial-black); transform: translateX(4px); }
+
+/* Brand tint (optional, off-palette) */
+.proto.tint .h-sec[data-brand].on { background-color: var(--brand); color: var(--axial-black); border-top-color: transparent; }
+.proto.tint .h-sec[data-brand].on .base { -webkit-text-stroke-color: rgba(10, 10, 11, .45); }
+/* Linterna con color de marca, solo PedidosYa y Mercado Libre (fuera de paleta) */
+.h-sec[data-brand] .lens { color: var(--brand); }
+.proto.tint .h-sec[data-brand].on .lens { color: var(--axial-black); }
+.proto.tint .h-sec[data-brand].on .h-meta,
+.proto.tint .h-sec[data-brand].on .lbl,
+.proto.tint .h-sec[data-brand].on .scale-l { color: rgba(10, 10, 11, .75); }
+.proto.tint .h-sec[data-brand].on .h-meta b { color: var(--axial-black); }
+.proto.tint .h-sec[data-brand].on .chip,
+.proto.tint .h-sec[data-brand].on .panel { border-color: rgba(10, 10, 11, .3); }
+
+@container (max-width: 600px) {
+  .hud .read span:first-child, .hud .bar > span:nth-child(2) { display: none; }
+  .axis .band span { display: none; }
+  .axis .yr.odd { display: none; }
+  .h-hero, .h-sec, .h-grp, .h-out { padding-left: 6cqw; padding-right: 6cqw; }
+  .big { --bs: 19cqw; }
+  .h-hero .bottom { flex-direction: column; align-items: flex-start; }
+  .panel { grid-template-columns: 1fr 1fr; row-gap: 4px; }
+  .panel .v { font-size: 13px; }
+  .row { grid-template-columns: 1fr; gap: 1.6cqh; }
+  .row .nm { --fs: 11cqw; }
+  .out-foot span:last-child { display: none; }
+  /* Cierre mobile: más aire entre eje y texto, titular balanceado, CTAs a ancho completo */
+  .h-out { padding-left: 11cqw; padding-right: 7cqw; }
+  .out-axis { left: 5cqw; }
+  .h-out h2 { font-size: 12.5cqw; line-height: 1.02; text-wrap: balance; }
+  .h-out p { margin-top: 2.4cqh; font-size: 15px; max-width: none; }
+  .ctas { margin-top: 4.4cqh; flex-direction: column; align-items: stretch; gap: 12px; }
+  .ctas a { text-align: center; padding: 14px 16px; }
+  .out-foot { padding-top: 1.6cqh; }
+  .hint { bottom: 88px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marq-in, .big .ln > span, .axis .line { animation: none; }
+}
+</style>
+<style>
+/* Pantalla completa: un solo prototipo ocupando el viewport */
+html, body { height: 100%; background: var(--axial-black); overflow: hidden; }
+.proto.full { width: 100vw; height: 100vh; height: 100dvh; }
+</style>
+</head>
+<body>
+<main class="proto full" data-h aria-label="Portfolio de Santiago Roa"></main>
+<script>
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
+const pad = n => String(n).padStart(2, '0');
+
+/* ---------- Content (from CV), most recent first ---------- */
+const CO = [
+  { name: 'PedidosYa', from: 2023.83, to: 2026.92, period: 'nov 2023 → hoy', loc: 'Argentina', big: true,
+    role: 'Ssr software engineer · fullstack', focus: 'Pagos · cumplimiento PCI', scale: 'Delivery líder en Latinoamérica.', stack: ['React', 'Next.js', 'Kotlin', 'Go'], brand: 'var(--ext-pedidosya)' },
+  { name: 'Mercado Libre', from: 2021.5, to: 2023.83, period: 'jul 2021 → nov 2023', loc: 'Santa Fe', big: true,
+    role: 'Ssr software engineer', focus: 'Front-end a escala · SSR', scale: 'El e-commerce más grande de Latinoamérica.', stack: ['React', 'SSR', 'SASS', 'Node.js', 'TypeScript'], brand: 'var(--ext-mercadolibre)' },
+  { name: 'Serfe', from: 2020.33, to: 2021.5, period: 'may 2020 → jul 2021', loc: 'Santo Tomé, Santa Fe',
+    role: 'Ssr full stack developer', focus: 'Clientes del exterior · mentoría', scale: 'Software factory para clientes internacionales.', stack: ['Angular', 'React', 'Node.js', 'PHP'] },
+  { name: 'Musimundo', from: 2019.42, to: 2020.33, period: 'jun 2019 → may 2020', loc: 'Rosario',
+    role: 'Software developer analyst', focus: 'Retail · fullstack', scale: 'Cadena de electro con presencia nacional.', stack: ['Angular', '.NET'] },
+  { name: 'SNA Europe', from: 2018.42, to: 2019.42, period: 'jun 2018 → jun 2019', loc: 'Santo Tomé, Santa Fe',
+    role: 'IT intern', focus: 'Pasantía IT', scale: 'Herramientas industriales · grupo Snap-on.', stack: [] },
+];
+const NOW = 2026.92, ORIGIN = 2018.42;
+const STATE = { grouped: true, tint: false, hero: 'sora', fx: 'mutacion' };
+// Mutación: estilos por los que salta la letra bajo la línea (siempre el mismo carácter)
+const MUT_RESET = { fontFamily: '', fontStyle: '', fontWeight: '', fontStretch: '', textDecoration: '', textTransform: '', color: '' };
+const MUTATIONS = [
+  { fontFamily: "'Newsreader', serif", fontStyle: 'italic', fontWeight: 400 },
+  { fontFamily: "'Bodoni Moda', serif", fontStyle: 'italic', fontWeight: 500 },
+  { fontFamily: "'Bodoni Moda', serif", fontWeight: 800 },
+  { fontFamily: 'var(--font-mono)', fontWeight: 400 },
+  { fontFamily: 'var(--font-mono)', fontWeight: 400, color: 'var(--axial-voltage)' },
+  { fontWeight: 800 },
+  { fontWeight: 100 },
+  { fontStyle: 'italic' },
+  { textDecoration: 'underline 0.06em var(--axial-voltage)' },
+  { textDecoration: 'underline 0.03em', fontWeight: 300 },
+  { fontFamily: "'Chivo', sans-serif", fontWeight: 900 },
+  { fontFamily: "'Instrument Sans', sans-serif", fontStretch: '75%', fontWeight: 700 },
+];
+// precarga para que la primera mutación no caiga en una fuente de respaldo
+["400 italic 40px 'Newsreader'", "italic 500 40px 'Bodoni Moda'", "800 40px 'Bodoni Moda'", "900 40px 'Chivo'", "700 40px 'Instrument Sans'", "400 40px 'JetBrains Mono'"].forEach(f => document.fonts.load(f));
+
+// Variantes de Calibración (las otras, peso/onda/contorno/lupa/medición, siguen soportadas en applyFx)
+const FX = {
+  mutacion:    { label: 'Mutación',          note: 'La letra salta entre fuentes, cursiva, negrita y subrayado. Siempre es la misma letra' },
+  calibracion: { label: 'Original',          note: 'Varias letras se desarman a la vez. Cuesta leer' },
+  cruce:       { label: 'Un glifo al cruzar', note: 'Cada letra se desarma una sola vez, solo cuando la línea la cruza' },
+  fantasma:    { label: 'Glifo fantasma',    note: 'La letra queda visible y un glifo voltage titila encima' },
+  mono:        { label: 'Cambio a mono',     note: 'La letra pasa a JetBrains Mono en voltage. Siempre es la misma letra' },
+};
+// base: peso en reposo · amp: cuánto sube al pasar el escaneo (sutil) · tr: tracking
+const HERO_FONTS = {
+  schibsted:  { label: 'Schibsted Grotesk', fam: "'Schibsted Grotesk'", base: 500, amp: 200, tr: '-.04em',  note: 'Grotesk de diario, firme' },
+  instrument: { label: 'Instrument Sans',   fam: "'Instrument Sans'",   base: 450, amp: 200, tr: '-.035em', note: 'Grotesk refinada' },
+  epilogue:   { label: 'Epilogue',          fam: "'Epilogue'",          base: 500, amp: 200, tr: '-.04em',  note: 'Grotesk con carácter' },
+  chivo:      { label: 'Chivo',             fam: "'Chivo'",             base: 500, amp: 200, tr: '-.035em', note: 'Grotesk robusta' },
+  sora:       { label: 'Sora',              fam: "'Sora'",              base: 400, amp: 400, tr: '-.045em', note: 'Geométrica tech' },
+  host:       { label: 'Host Grotesk',      fam: "'Host Grotesk'",      base: 500, amp: 200, tr: '-.04em',  note: 'Grotesk contemporánea' },
+  newsreader: { label: 'Newsreader',        fam: "'Newsreader'",        base: 400, amp: 200, tr: '-.03em',  note: 'Serif editorial' },
+  bodoni:     { label: 'Bodoni Moda',       fam: "'Bodoni Moda'",       base: 500, amp: 200, tr: '-.03em',  note: 'Serif de alto contraste' },
+};
+const fontStyle = F => `font-family:${F.fam},sans-serif;letter-spacing:${F.tr};font-weight:${F.base}`;
+
+/* Fit: escala el nombre para que la línea más larga ocupe ratio del ancho disponible (mínimo 50%) */
+function fitName(HH, ratio) {
+  const go = () => {
+    if (!HH.h1.isConnected) return;
+    HH.letters.forEach(L => { L.n.style.fontWeight = HH.F.base; L.g = 0; });
+    HH.h1.style.setProperty('--fsc', 1);
+    const lines = HH.h1.querySelectorAll('.ln');
+    const groups = lines.length ? [...lines].map(l => [...l.querySelectorAll('.hl')]) : [[...HH.h1.querySelectorAll('.hl')]];
+    const scale = HH.h1.getBoundingClientRect().width / HH.h1.offsetWidth || 1;
+    const widest = Math.max(...groups.map(g => (g[g.length - 1].getBoundingClientRect().right - g[0].getBoundingClientRect().left) / scale));
+    if (widest > 0) HH.h1.style.setProperty('--fsc', (ratio * HH.h1.offsetWidth / widest).toFixed(4));
+  };
+  go();
+  document.fonts.load(`${HH.F.base} 40px ${HH.F.fam}`).then(go);
+}
+
+const chips = s => s.length ? s.map(x => `<span class="chip">${x}</span>`).join('') : '·';
+const letters = t => [...t].map((c, i) => `<span class="ch" style="--i:${i}">${c === ' ' ? '&nbsp;' : c}</span>`).join('');
+const nameBlock = (t, fs) => `<div class="nm"${fs ? ` style="--fs:${fs}cqw"` : ''}><div class="base">${letters(t)}</div><div class="lens" aria-hidden="true">${letters(t)}</div></div>`;
+const offTop = (n, root) => { let y = 0; while (n && n !== root) { y += n.offsetTop; n = n.offsetParent; } return y; };
+
+/* Calibration scramble: letter spans (both layers) + panel values */
+const GLYPHS = '/\\_-+<>=#01';
+function calibrate(unit) {
+  const id = (unit._sid = (unit._sid || 0) + 1);
+  const base = [...unit.querySelectorAll('.base .ch')], lens = [...unit.querySelectorAll('.lens .ch')];
+  const chars = base.map(s => s.dataset.c ?? (s.dataset.c = s.textContent));
+  const vals = [...unit.querySelectorAll('[data-v]')];
+  if (reduce) return;
+  const t0 = performance.now(), dur = 620;
+  (function f(now) {
+    if (unit._sid !== id) return;
+    const t = Math.min(1, (now - t0) / dur);
+    chars.forEach((c, i) => {
+      const settle = 0.15 + (i / chars.length) * 0.85;
+      const g = (t >= settle || c === ' ') ? c : GLYPHS[(Math.random() * GLYPHS.length) | 0];
+      base[i].textContent = g; lens[i].textContent = g;
+    });
+    vals.forEach(v => {
+      const txt = v.dataset.v; let out = '';
+      for (let i = 0; i < txt.length; i++) out += (t >= 0.3 + (i / txt.length) * 0.7 || txt[i] === ' ') ? txt[i] : GLYPHS[(Math.random() * GLYPHS.length) | 0];
+      v.textContent = out;
+    });
+    if (t < 1) requestAnimationFrame(f);
+  })(t0);
+}
+
+/* =================================================================
+   Hybrid builder
+   ================================================================= */
+let LENSES = [], HEROES = [], SPECS = [];
+const hl = t => [...t].map(c => `<span class="hl">${c === ' ' ? '&nbsp;' : c}</span>`).join('');
+function buildH(el) {
+  const Y0 = 2018, Y1 = 2027, X = y => (Y1 - y) / (Y1 - Y0) * 100;   // reversed: hoy a la izquierda
+  let axis = '';
+  for (let k = 0; k <= (Y1 - Y0) * 4; k++) {
+    const y = Y0 + k / 4, maj = k % 4 === 0;
+    axis += `<i class="tk${maj ? ' maj' : ''}" style="left:${X(y)}%"></i>`;
+    if (maj && y < Y1) axis += `<span class="yr${y % 2 ? ' odd' : ''}" style="left:${X(y)}%">${y}</span>`;
+  }
+  const band = (c, i) => `<div class="band" data-k="${i}" style="left:${X(c.to)}%;width:calc(${X(c.from) - X(c.to)}% - 2px)"><span>${c.name}</span></div>`;
+  if (STATE.grouped) {
+    const small = CO.filter(c => !c.big), gTo = small[0].to, gFrom = small[small.length - 1].from;
+    const gx = X(gTo), gw = X(gFrom) - X(gTo);
+    axis += CO.filter(c => c.big).map(c => band(c, CO.indexOf(c))).join('');
+    axis += `<div class="bgrp" style="left:${gx}%;width:${gw}%">
+      <span class="bgrp-l">Antes · 03–05</span><i class="bgrp-br"></i>
+      ${small.map(c => `<div class="band sub" data-k="${CO.indexOf(c)}" style="left:${(X(c.to) - gx) / gw * 100}%;width:calc(${(X(c.from) - X(c.to)) / gw * 100}% - 2px)"></div>`).join('')}
+    </div>`;
+  } else axis += CO.map(band).join('');
+
+  const sec = (c, k) => {
+    const up = c.name.toUpperCase();
+    const fs = Math.min(24, 86 / (up.length * 0.72)).toFixed(2);
+    return `
+    <section class="h-sec u" data-k="${k}" ${c.brand ? `data-brand style="--brand:${c.brand}"` : ''}>
+      <div class="h-meta"><b>${pad(k + 1)} / 05</b><span>${c.period}</span><span>${c.loc}</span></div>
+      <div>${nameBlock(up, fs)}<p class="scale-l">${c.scale}</p></div>
+      <div class="panel">
+        <div><span class="lbl">Rol</span><p class="v" data-v="${c.role}">${c.role}</p></div>
+        <div><span class="lbl">Stack</span><p class="v">${chips(c.stack)}</p></div>
+        <div><span class="lbl">Foco</span><p class="v" data-v="${c.focus}">${c.focus}</p></div>
+        <div><span class="lbl">Período</span><p class="v" data-v="${c.period}">${c.period}</p></div>
+      </div>
+    </section>`;
+  };
+  const row = (c, k) => `
+    <div class="row u" data-k="${k}">
+      ${nameBlock(c.name.toUpperCase())}
+      <div class="info"><span class="mono" data-v="${pad(k + 1)} · ${c.period}">${pad(k + 1)} · ${c.period}</span><p data-v="${c.role}">${c.role}</p><div>${chips(c.stack)}</div></div>
+    </div>`;
+
+  const body = STATE.grouped
+    ? CO.filter(c => c.big).map((c) => sec(c, CO.indexOf(c))).join('') +
+      `<section class="h-grp"><div class="h-meta"><b>03 → 05</b><span>Antes · 2018 → 2021</span><span>Donde aprendí el oficio</span></div>${CO.filter(c => !c.big).map(c => row(c, CO.indexOf(c))).join('')}</section>`
+    : CO.map(sec).join('');
+
+  const marq = CO.map(c => c.name.toUpperCase()).join('<em>/</em>') + '<em>/</em>';
+  el.innerHTML = `
+  <div class="ov"><div class="hud">
+    <div class="bar"><span class="mk">SR</span><span>Santiago Roa</span><span class="sp"></span>
+      <span class="read"><span class="idx">00 / 05 · hoy</span><span>T = <b class="t">2026.11</b></span></span>
+      <a class="cta-s" href="https://axial-labs.vercel.app/en" target="_blank" rel="noopener">→ Axial Labs</a></div>
+    <div class="foot"><div class="axis">${axis}<div class="line"></div><div class="cur"></div></div></div>
+  </div></div>
+  <section class="h-hero hf-${STATE.hero}">
+    <div class="top"><span>Portfolio · ingeniero de software</span><span>Lectura: de hoy hacia atrás ↓</span></div>
+    <h1 class="big fx-${STATE.fx}" style="${fontStyle(HERO_FONTS[STATE.hero])}"><span class="ln"><span>${hl('Santiago')}</span></span><span class="ln"><span>${hl('Roa')}</span></span><i class="scan"><b class="scan-l">SCAN</b></i></h1>
+    <div class="bottom"><p class="lead">Ocho años construyendo producto en empresas que usás todos los días.</p><span class="mono dim" style="font-size:12px;white-space:nowrap">05 empresas · hoy → 2018</span></div>
+  </section>
+  <div class="marq"><div class="marq-in">${marq}${marq}</div></div>
+  ${body}
+  <section class="h-out">
+    <i class="out-axis" aria-hidden="true"></i>
+    <div>
+      <h2>Ahora, por cuenta propia</h2>
+      <p>De construir para los líderes de la industria a construir lo mío.</p>
+      <div class="ctas"><a href="https://www.linkedin.com/in/santiagoroa" target="_blank" rel="noopener" class="btn-primary">Charlemos →</a><a href="https://axial-labs.vercel.app/en" target="_blank" rel="noopener" class="btn-ghost">Ver Axial Labs →</a></div>
+    </div>
+    <div class="out-foot"><span>X: 2018.06 · Y: 0 · Origen</span><span>Base · Ing. en sistemas, UTN · 2015 → 2021</span></div>
+  </section>`;
+
+  const q = s => el.querySelector(s);
+  const cur = q('.cur'), tEl = q('.t'), idxEl = q('.idx'), bands = [...el.querySelectorAll('.band')];
+  const units = [...el.querySelectorAll('.u')].map(n => ({ n, k: +n.dataset.k, c: CO[+n.dataset.k] }));
+  const brandSecs = [...el.querySelectorAll('.h-sec')];
+  let active = null, yr = NOW;
+
+  el.querySelectorAll('.nm').forEach((n, i) => {
+    // x/y = posición actual de la lente; tx/ty = objetivo del cursor (en % de la caja del nombre)
+    const L = { n, lens: n.querySelector('.lens'), hover: false, seed: i * 1.9, x: 30, y: 50, tx: 30, ty: 50 };
+    n.addEventListener('mousemove', e => {
+      const r = n.getBoundingClientRect();
+      L.hover = true;
+      L.tx = (e.clientX - r.left) / r.width * 100;
+      L.ty = (e.clientY - r.top) / r.height * 100;
+    });
+    n.addEventListener('mouseleave', () => { L.hover = false; });
+    LENSES.push(L);
+  });
+
+  {
+    const hero = q('.h-hero'), h1 = q('.big');
+    const F = HERO_FONTS[STATE.hero];
+    const HH = { el, hero, h1, F, scan: q('.scan'), hover: false, cx: 0, cy: 0, sx: 0,
+      fx: STATE.fx, label: q('.scan-l'), letters: [...h1.querySelectorAll('.hl')].map(n => ({ n, g: 0, c: n.textContent })) };
+    hero.addEventListener('mousemove', e => { HH.hover = true; HH.cx = e.clientX; HH.cy = e.clientY; });
+    hero.addEventListener('mouseleave', () => { HH.hover = false; });
+    HEROES.push(HH);
+    fitName(HH, el.clientWidth < 600 ? 0.9 : 0.7);
+  }
+
+  const grpSec = q('.h-grp'), grpEl = q('.bgrp');
+  const GROUP_MID = (CO[2].to + CO[4].from) / 2;
+  el._hoverK = null;
+  el.querySelectorAll('.row').forEach(r => {
+    r.addEventListener('mouseenter', () => { el._hoverK = +r.dataset.k; el._update(); });
+    r.addEventListener('mouseleave', () => { el._hoverK = null; el._update(); });
+  });
+
+  el._update = () => {
+    const H = el.clientHeight, st = el.scrollTop, mid = st + H * 0.55;
+    let hit = null;
+    units.forEach(u => {
+      const top = offTop(u.n, el), h = u.n.offsetHeight;
+      if (u.n.classList.contains('row')) {                  // las filas agrupadas se revelan con el progreso del bloque
+        const gr = (st + H - offTop(grpSec, el)) / H, ri = [...grpSec.querySelectorAll('.row')].indexOf(u.n);
+        u.n.style.setProperty('--r', (gr * 1.15 - ri * 0.05).toFixed(3));
+        return;
+      }
+      u.n.style.setProperty('--r', ((st + H - top) / H).toFixed(3));
+      if (mid >= top && mid < top + h) { hit = u; yr = u.c.to - clamp((mid - top) / h) * (u.c.to - u.c.from); }
+    });
+    brandSecs.forEach(s => { const r = (st + H - offTop(s, el)) / H; s.classList.toggle('on', r > 0.45 && r < 1.6); });
+    let state = hit ? hit.k : null;
+    const gTop = grpSec ? offTop(grpSec, el) : 0;
+    const inGrp = grpSec && mid >= gTop && mid < gTop + grpSec.offsetHeight;
+    if (inGrp) {
+      if (el._hoverK !== null) { state = el._hoverK; hit = units.find(u => u.k === state); yr = (CO[state].to + CO[state].from) / 2; }
+      else { state = 'grp'; yr = GROUP_MID; }
+    }
+    const endEl = grpSec || units[units.length - 1].n;
+    if (state === null && mid < offTop(units[0].n, el)) { yr = NOW; state = 'hero'; }
+    if (state === null && mid >= offTop(endEl, el) + endEl.offsetHeight) { yr = ORIGIN; state = 'out'; }
+    if (grpEl) grpEl.classList.toggle('on', !!inGrp);
+    if (state !== null && state !== active) {
+      const enteringGrp = state === 'grp' && !(typeof active === 'number' && CO[active] && !CO[active].big);
+      active = state;
+      bands.forEach(b => b.classList.toggle('on', +b.dataset.k === state));
+      idxEl.textContent = state === 'hero' ? '00 / 05 · hoy' : state === 'out' ? '→ origen' : state === 'grp' ? '03–05 / 05 · Antes' : `${pad(state + 1)} / 05 · ${CO[state].name}`;
+      if (typeof state === 'number') calibrate(hit.n);
+      else if (enteringGrp) grpSec.querySelectorAll('.row').forEach(calibrate);
+    }
+    cur.style.left = X(yr) + '%';
+    tEl.textContent = state === 'grp' ? '2018 → 2021' : `${Math.floor(yr)}.${pad(Math.min(12, Math.floor((yr % 1) * 12) + 1))}`;
+  };
+  el.classList.toggle('tint', STATE.tint);
+}
+
+/* Per-letter effect, driven by L.g (0 = lejos de la línea, 1 = bajo la línea) */
+const SCRAMBLE = '/\\_-+<>=#01';
+function applyFx(HH, L, now) {
+  const F = HH.F, g = L.g;
+  switch (HH.fx) {
+    case 'peso':
+    case 'medicion':
+      L.n.style.fontWeight = Math.round(F.base + F.amp * g); break;
+    case 'onda':
+      L.n.style.transform = `translateY(${(-0.14 * g).toFixed(4)}em)`; break;
+    case 'lupa':
+      L.n.style.transform = `scale(${(1 + 0.22 * g).toFixed(4)})`; break;
+    case 'contorno':
+      L.n.style.color = `rgba(244, 242, 236, ${g.toFixed(3)})`; break;
+    case 'calibracion':
+      if (L.c === '\u00a0') break;
+      if (now - (L.t || 0) > 60) {
+        L.t = now;
+        L.n.textContent = (g > 0.4 && Math.random() < g * 0.8) ? SCRAMBLE[(Math.random() * SCRAMBLE.length) | 0] : L.c;
+        L.n.style.color = L.n.textContent === L.c ? '' : 'var(--axial-voltage)';
+      }
+      break;
+    case 'cruce': {
+      // dispara una ráfaga corta cuando la línea llega a la letra; se rearma al alejarse
+      if (L.c === '\u00a0') break;
+      if (g > 0.8 && !L.fired) { L.fired = true; L.until = now + 300; }
+      if (g < 0.3) L.fired = false;
+      const on = now < (L.until || 0);
+      if (on && now - (L.t || 0) > 55) { L.t = now; L.n.textContent = SCRAMBLE[(Math.random() * SCRAMBLE.length) | 0]; L.n.style.color = 'var(--axial-voltage)'; }
+      if (!on && L.n.textContent !== L.c) { L.n.textContent = L.c; L.n.style.color = ''; }
+      break;
+    }
+    case 'fantasma':
+      if (L.c === '\u00a0') break;
+      if (now - (L.t || 0) > 70) { L.t = now; L.n.dataset.g = SCRAMBLE[(Math.random() * SCRAMBLE.length) | 0]; }
+      L.n.style.setProperty('--o', g > 0.25 ? g.toFixed(3) : 0);
+      L.n.style.color = `rgba(244, 242, 236, ${(1 - 0.45 * g).toFixed(3)})`;
+      break;
+    case 'mutacion': {
+      if (L.c === '\u00a0') break;
+      const on = g > 0.5;
+      if (on && now - (L.t || 0) > 110) {
+        L.t = now;
+        if (!L.bw) { L.bw = L.n.offsetWidth; L.n.style.width = L.bw + 'px'; }
+        let k; do { k = (Math.random() * MUTATIONS.length) | 0; } while (k === L.k && MUTATIONS.length > 1);
+        L.k = k;
+        Object.assign(L.n.style, MUT_RESET, MUTATIONS[k]);
+      } else if (!on && L.k !== undefined) {
+        L.k = undefined;
+        Object.assign(L.n.style, MUT_RESET);
+        L.n.style.width = ''; L.bw = 0;
+        L.n.style.fontWeight = F.base;
+      }
+      break;
+    }
+    case 'mono': {
+      if (L.c === '\u00a0') break;
+      const m = g > 0.55;
+      if (m !== L.m) { L.m = m; L.n.style.fontFamily = m ? 'var(--font-mono)' : ''; L.n.style.color = m ? 'var(--axial-voltage)' : ''; L.n.style.fontWeight = m ? 400 : ''; }
+      break;
+    }
+  }
+}
+
+/* Hero motion: scan line drives the selected per-letter effect */
+function tickHeroes(now, dt) {
+  [...HEROES, ...SPECS].forEach(HH => {
+    if (!HH.h1.isConnected || HH.el.scrollTop > HH.el.clientHeight) return;
+    const hr = HH.hero.getBoundingClientRect(), scale = hr.width / HH.hero.offsetWidth || 1;
+    const r = HH.h1.getBoundingClientRect(), W = HH.h1.offsetWidth;
+    const R = W * 0.18;
+    const centers = HH.letters.map(L => { const lr = L.n.getBoundingClientRect(); return (lr.left + lr.width / 2 - r.left) / scale; });
+    const lo = Math.min(...centers) - R * 0.6, hi = Math.max(...centers) + R * 0.6;
+    const tx = HH.hover ? (HH.cx - r.left) / scale : lo + (hi - lo) * (0.5 + 0.5 * Math.sin(now * 0.0005 + (HH.phase || 0)));
+    HH.sx += (tx - HH.sx) * (reduce ? 1 : 1 - Math.exp(-dt * (HH.hover ? 9 : 4)));
+    if (HH.scan) HH.scan.style.transform = `translateX(${HH.sx.toFixed(1)}px)`;
+    HH.letters.forEach((L, i) => {
+      const g = Math.exp(-Math.pow((centers[i] - HH.sx) / R, 2));
+      L.g += (g - L.g) * (reduce ? 1 : 1 - Math.exp(-dt * 8));
+      applyFx(HH, L, now);
+    });
+    if (HH.fx === 'medicion' && HH.label) {
+      let best = null; HH.letters.forEach(L => { if (L.c !== '\u00a0' && (!best || L.g > best.g)) best = L; });
+      HH.label.textContent = best && best.g > 0.2 ? `${best.c} · wght ${Math.round(HH.F.base + HH.F.amp * best.g)}` : 'SCAN';
+    }
+  });
+}
+
+/* =================================================================
+   Wiring
+   ================================================================= */
+const protos = [...document.querySelectorAll('.proto[data-h]')];
+function placeStill(el) {
+  const s = el.dataset.still; if (!s) return;
+  const H = el.clientHeight;
+  if (s === 'hero') el.scrollTop = 0;
+  else if (s === 'out') el.scrollTop = el.scrollHeight - H;
+  else { const u = el.querySelector(`.h-sec[data-k="${s}"]`); if (u) el.scrollTop = offTop(u, el) + H * 0.12; }
+  el._update();
+}
+function buildAll(keepScroll) {
+  LENSES = []; HEROES = [];
+  protos.forEach(el => {
+    const max0 = el.scrollHeight - el.clientHeight, ratio = max0 > 0 ? el.scrollTop / max0 : 0;
+    buildH(el);
+    if (el.dataset.still) placeStill(el);
+    else { if (keepScroll) el.scrollTop = ratio * (el.scrollHeight - el.clientHeight); el._update(); }
+  });
+}
+protos.forEach(el => {
+  let ticking = false;
+  el.addEventListener('scroll', () => {
+    if (!el.dataset.still) el.parentElement.classList.add('used');
+    if (!ticking) { ticking = true; requestAnimationFrame(() => { ticking = false; el._update(); }); }
+  }, { passive: true });
+});
+buildAll(false);
+document.fonts.ready.then(() => { protos.forEach(el => el.dataset.still ? placeStill(el) : el._update()); });
+
+/* Lens motion: idle drift + eased follow (frame-rate independent, no overshoot) */
+const DRIFT_SPEED = 0.0009;   // idle drift (was 0.00042)
+const FOLLOW_RATE = 7;        // per second while hovering; lower = softer
+const RETURN_RATE = 3;        // per second when gliding back to the drift
+let last = performance.now();
+(function loop(now) {
+  const dt = Math.min(0.05, (now - last) / 1000); last = now;
+  LENSES.forEach(L => {
+    if (!L.hover) {
+      if (reduce) return;
+      const t = now * DRIFT_SPEED + L.seed;
+      L.tx = 50 + 40 * Math.sin(t);
+      L.ty = 50 + 28 * Math.sin(t * 1.7);
+    }
+    const k = reduce ? 1 : 1 - Math.exp(-dt * (L.hover ? FOLLOW_RATE : RETURN_RATE));
+    L.x += (L.tx - L.x) * k; L.y += (L.ty - L.y) * k;
+    L.lens.style.setProperty('--mx', L.x.toFixed(2) + '%');
+    L.lens.style.setProperty('--my', L.y.toFixed(2) + '%');
+  });
+  tickHeroes(now, dt);
+  requestAnimationFrame(loop);
+})(last);
+
+
+/* Re-encaja el nombre y recalcula al rotar o cambiar el tamaño de la ventana */
+let rz; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => buildAll(true), 200); });
+
+/* Paginado por rueda / trackpad: cada gesto lleva a la parada siguiente o anterior.
+   El snap CSS mandatory vuelve a la sección actual si el gesto es corto; esto lo hace direccional. */
+(() => {
+  const el = document.querySelector('.proto.full');
+  const stops = () => {
+    const H = el.clientHeight, out = [];
+    el.querySelectorAll('.h-hero, .h-sec, .h-grp, .h-out').forEach(s => {
+      out.push(s.offsetTop);
+      if (s.offsetHeight > H + 8) out.push(s.offsetTop + s.offsetHeight - H);   // secciones más altas que la pantalla
+    });
+    return [...new Set(out.map(v => Math.min(v, el.scrollHeight - H)))].sort((a, b) => a - b);
+  };
+  let acc = 0, lock = 0, idle;
+  el.addEventListener('wheel', e => {
+    if (e.ctrlKey) return;                        // pinch-zoom
+    e.preventDefault();
+    const now = performance.now();
+    clearTimeout(idle); idle = setTimeout(() => { acc = 0; }, 180);
+    if (now < lock) return;
+    acc += e.deltaY;
+    if (Math.abs(acc) < 24) return;
+    const S = stops(), y = el.scrollTop, dir = Math.sign(acc);
+    const target = dir > 0 ? S.find(v => v > y + 4) : [...S].reverse().find(v => v < y - 4);
+    acc = 0;
+    if (target === undefined) return;
+    lock = now + 750;
+    el.scrollTo({ top: target, behavior: reduce ? 'auto' : 'smooth' });
+  }, { passive: false });
+  addEventListener('keydown', e => {
+    if (!['ArrowDown', 'ArrowUp', 'PageDown', 'PageUp', ' '].includes(e.key)) return;
+    e.preventDefault();
+    const S = stops(), y = el.scrollTop, down = ['ArrowDown', 'PageDown', ' '].includes(e.key) && !e.shiftKey;
+    const target = down ? S.find(v => v > y + 4) : [...S].reverse().find(v => v < y - 4);
+    if (target !== undefined) el.scrollTo({ top: target, behavior: reduce ? 'auto' : 'smooth' });
+  });
+})();
+</script>
+</body>
+</html>
