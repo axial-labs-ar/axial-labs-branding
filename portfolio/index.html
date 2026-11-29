@@ -432,6 +432,10 @@ function calibrate(unit) {
   const chars = base.map(s => s.dataset.c ?? (s.dataset.c = s.textContent));
   const vals = [...unit.querySelectorAll('[data-v]')];
   if (reduce) return;
+  // Fija el alto de cada valor con su texto real: los glifos aleatorios tienen otro ancho y,
+  // en columnas angostas (mobile), cambiaban el corte de línea y hacían temblar la sección.
+  vals.forEach(v => { v.style.height = ''; v.textContent = v.dataset.v; });
+  vals.forEach(v => { v.style.height = getComputedStyle(v).height; });
   const t0 = performance.now(), dur = 620;
   (function f(now) {
     if (unit._sid !== id) return;
@@ -447,6 +451,7 @@ function calibrate(unit) {
       v.textContent = out;
     });
     if (t < 1) requestAnimationFrame(f);
+    else vals.forEach(v => { v.textContent = v.dataset.v; v.style.height = ''; });
   })(t0);
 }
 
