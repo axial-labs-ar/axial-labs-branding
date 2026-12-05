@@ -1,0 +1,80 @@
+{
+  "$schema": "https://design-tokens.org/schema.json",
+  "$description": "Axial v1.5 proposal · Terrain layer (topographic contours). Background only (z-0). Frosted glass is parked for v2.",
+  "terrain": {
+    "line": {
+      "$value": "{color.graphite.800}",
+      "$type": "color",
+      "$description": "Regular contour on Black. Use #26282D (700) on hero-scale canvases."
+    },
+    "line-strong": {
+      "$value": "{color.graphite.700}",
+      "$type": "color"
+    },
+    "index": {
+      "$value": "{color.graphite.600}",
+      "$type": "color",
+      "$description": "Every 5th contour."
+    },
+    "label": {
+      "$value": "{color.graphite.500}",
+      "$type": "color",
+      "$description": "Mono elevation labels on index contours."
+    },
+    "datum": {
+      "$value": "{color.axial.voltage}",
+      "$type": "color",
+      "$description": "Max one contour per composition."
+    },
+    "line-light": {
+      "$value": "{color.graphite.200}",
+      "$type": "color",
+      "$description": "Contour on Bone."
+    },
+    "index-light": {
+      "$value": "{color.graphite.300}",
+      "$type": "color"
+    },
+    "datum-light": {
+      "$value": "{color.axial.voltage-dim}",
+      "$type": "color"
+    },
+    "stroke": {
+      "$value": "1px",
+      "$type": "dimension"
+    },
+    "interval": {
+      "$value": "12px",
+      "$type": "dimension",
+      "$description": "Minimum on-screen spacing between contours."
+    },
+    "index-every": {
+      "$value": "5",
+      "$type": "number"
+    },
+    "drift": {
+      "$value": "48s",
+      "$type": "duration",
+      "$description": "Full drift cycle. Linear. Disabled under prefers-reduced-motion."
+    }
+  },
+  "size": {
+    "200": {
+      "$value": "12.5rem",
+      "$type": "dimension",
+      "$description": "Display XXL (v2)."
+    },
+    "240": {
+      "$value": "15rem",
+      "$type": "dimension",
+      "$description": "Display XXXL (v2)."
+    }
+  },
+  "letterSpacing": {
+    "display-xl": {
+      "$value": "-0.04em",
+      "$type": "dimension",
+      "$description": "Display ≥ 160px."
+    }
+  }
+}

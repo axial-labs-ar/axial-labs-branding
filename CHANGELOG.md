@@ -4,6 +4,19 @@ _Axial Labs Brand System_
 
 ---
 
+## Unreleased — v1.5 proposal "Terrain"
+
+_Draft for review. Nothing in `/tokens/` or `/prompts/` changes until approved._
+
+- Direction doc: `/branding/07-evolution-v1.5-terrain.md`
+- Visual before/after document: `/branding/evolution-v1.5/brand-evolution-v1.5.html`
+- Applied mockup: `/mockups/landing-terrain-hero.html`
+- Proposed tokens (`terrain-*`, display 200/240): `/branding/evolution-v1.5/tokens/`
+- Seeded generator, runtime, and SVG assets (benchmark mark, circle-safe monochrome topographic avatars in Bone on Black and Black on Bone, terrain wordmark, terrain patterns): `/branding/evolution-v1.5/scripts/`, `/branding/evolution-v1.5/assets/`
+- Logo in context (Instagram, X, and LinkedIn containers): `/branding/evolution-v1.5/avatar-containers.html`
+
+---
+
 ## v1.0.0 — 2026-05-10
 
 Initial complete release of the Axial Labs brand operating system.
