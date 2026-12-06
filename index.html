@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="es" data-theme="dark">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Axial Labs · Brand system</title>
+<meta name="description" content="Sistema de marca de Axial Labs: v1.0 y la propuesta de evolución v1.5, Terrain." />
+<meta name="robots" content="noindex, nofollow" />
+<!-- GitHub Pages entry point · https://axial-labs-ar.github.io/axial-labs-branding/ -->
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+:root {
+  --axial-black: #0A0A0B; --axial-bone: #F4F2EC; --axial-voltage: #C6F24E;
+  --graphite-800: #1A1B1E; --graphite-700: #26282D; --graphite-600: #3A3D44; --graphite-500: #5A5E68;
+  --graphite-400: #878C97; --graphite-300: #B5B9C2; --graphite-200: #D8DAE0;
+  --font-display: 'Inter Display', 'Inter', system-ui, sans-serif; --font-body: 'Inter', system-ui, sans-serif; --font-mono: 'JetBrains Mono', monospace;
+  --track-tightest: -0.03em; --track-display-xl: -0.04em; --track-wider: 0.06em;
+  --ease-axial: cubic-bezier(0.32, 0.72, 0, 1); --duration-ui: 240ms;
+  --shadow-focus: 0 0 0 2px var(--axial-black), 0 0 0 4px var(--axial-voltage);
+}
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; background: var(--axial-black); color: var(--axial-bone); font-family: var(--font-body); line-height: 1.5; -webkit-font-smoothing: antialiased; }
+:focus-visible { outline: none; box-shadow: var(--shadow-focus); }
+a { color: inherit; }
+.mono { font-family: var(--font-mono); font-size: 11px; font-weight: 500; letter-spacing: var(--track-wider); text-transform: uppercase; }
+.wrap { max-width: 1280px; margin: 0 auto; padding: 48px 24px 96px; }
+@media (min-width: 1024px) { .wrap { padding: 64px 48px 128px; } }
+
+.top { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding-bottom: 16px; border-bottom: 1px solid var(--graphite-700); }
+.brand { display: flex; gap: 12px; align-items: center; font-weight: 600; letter-spacing: -0.02em; }
+.brand svg { width: 16px; height: 16px; }
+.top .mono { color: var(--graphite-400); }
+
+.hero { display: grid; gap: 40px; padding: 96px 0 88px; align-items: end; }
+@media (min-width: 900px) { .hero { grid-template-columns: 8fr 4fr; } }
+.hero .eyebrow { color: var(--axial-voltage); }
+h1 { font-family: var(--font-display); font-weight: 650; font-size: clamp(56px, 9vw, 128px); line-height: 0.9; letter-spacing: var(--track-display-xl); margin: 20px 0 28px; max-width: 10ch; }
+h1 .dim { color: var(--graphite-400); }
+.lead { font-size: 19px; color: var(--graphite-200); max-width: 52ch; margin: 0 0 32px; }
+.ctas { display: flex; gap: 12px; flex-wrap: wrap; }
+.btn { font-family: var(--font-mono); font-size: 12px; font-weight: 500; letter-spacing: var(--track-wider); text-transform: uppercase; text-decoration: none;
+  padding: 14px 20px; display: inline-flex; gap: 10px; align-items: center;
+  transition: background-color var(--duration-ui) var(--ease-axial), box-shadow var(--duration-ui) var(--ease-axial); }
+.btn--primary { background: var(--axial-voltage); color: var(--axial-black); }
+.btn--primary:hover { background: var(--axial-bone); }
+.btn--ghost { box-shadow: inset 0 0 0 1px var(--graphite-500); }
+.btn--ghost:hover { box-shadow: inset 0 0 0 1px var(--axial-bone); }
+.mark { display: grid; gap: 12px; justify-items: start; }
+.mark img { width: 100%; max-width: 280px; height: auto; display: block; box-shadow: inset 0 0 0 1px var(--graphite-700); }
+.mark .mono { color: var(--graphite-400); }
+
+.group { border-top: 1px solid var(--graphite-700); padding-top: 16px; margin-top: 24px; display: grid; gap: 24px; }
+@media (min-width: 900px) { .group { grid-template-columns: 3fr 9fr; } }
+.group > .mono { color: var(--graphite-400); }
+.links { display: grid; grid-template-columns: 1fr; border-top: 1px solid var(--graphite-700); }
+@media (min-width: 700px) { .links { grid-template-columns: 1fr 1fr; } }
+.links a { display: grid; gap: 6px; padding: 20px 24px 24px 0; border-bottom: 1px solid var(--graphite-700); text-decoration: none; }
+@media (min-width: 700px) { .links a:nth-child(even) { padding-left: 24px; border-left: 1px solid var(--graphite-700); } }
+.links .idx { color: var(--graphite-400); display: flex; justify-content: space-between; }
+.links b { font-size: 20px; font-weight: 600; letter-spacing: -0.02em; transition: color var(--duration-ui) var(--ease-axial); }
+.links span.d { color: var(--graphite-300); font-size: 15px; }
+.links a:hover b { color: var(--axial-voltage); }
+
+footer { margin-top: 96px; padding-top: 16px; border-top: 1px solid var(--graphite-700); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; color: var(--graphite-400); }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="top">
+    <span class="brand"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="10" y="1" width="4" height="22" fill="currentColor"/><rect x="2" y="10" width="20" height="4" fill="currentColor"/></svg>Axial Labs</span>
+    <span class="mono">Brand system · v1.0 → v1.5</span>
+  </header>
+
+  <section class="hero" aria-labelledby="hero-heading">
+    <div>
+      <span class="eyebrow mono">// Propuesta · Evolución v1.5</span>
+      <h1 id="hero-heading">Read the terrain. <span class="dim">Ship the system.</span></h1>
+      <p class="lead">La v1.5 suma una capa de curvas de nivel generadas por seed, sin tocar paleta, tipografía ni estructura. Este sitio reúne el documento de evolución y las piezas que lo aplican.</p>
+      <div class="ctas">
+        <a class="btn btn--primary" href="branding/evolution-v1.5/brand-evolution-v1.5.html">Ver la evolución v1.5 →</a>
+        <a class="btn btn--ghost" href="branding/evolution-v1.5/avatar-containers.html">Logo en contexto</a>
+      </div>
+    </div>
+    <figure class="mark" style="margin:0">
+      <img src="branding/evolution-v1.5/assets/axial-avatar-topo.svg" width="280" height="280" alt="Avatar topográfico de Axial: la cruz sobre curvas de nivel">
+      <figcaption class="mono">Avatar topográfico · seed 0007</figcaption>
+    </figure>
+  </section>
+
+  <div class="group">
+    <span class="mono">01 / 02 · v1.5 Terrain</span>
+    <nav class="links" aria-label="Evolución v1.5">
+      <a href="branding/evolution-v1.5/brand-evolution-v1.5.html"><span class="idx mono"><span>01</span><span>Documento</span></span><b>Evolución v1.5</b><span class="d">Antes y después de cada elemento: logo, color, tipografía, componentes, motion y reglas.</span></a>
+      <a href="branding/evolution-v1.5/avatar-containers.html"><span class="idx mono"><span>02</span><span>Logo</span></span><b>Logo en contexto</b><span class="d">Avatares en Instagram, X y LinkedIn, icono y wordmark.</span></a>
+      <a href="mockups/landing-terrain-hero.html"><span class="idx mono"><span>03</span><span>Mockup</span></span><b>Hero web</b><span class="d">La landing con terreno, paneles sólidos y retícula survey.</span></a>
+      <a href="https://github.com/axial-labs-ar/axial-labs-branding/blob/main/branding/07-evolution-v1.5-terrain.md"><span class="idx mono"><span>04</span><span>Dirección</span></span><b>Reglas v1.5</b><span class="d">Reglas del terreno, QA de 13 puntos y versionado.</span></a>
+    </nav>
+  </div>
+
+  <div class="group">
+    <span class="mono">02 / 02 · v1.0 Sistema</span>
+    <nav class="links" aria-label="Sistema v1.0">
+      <a href="color/palette.html"><span class="idx mono"><span>01</span><span>Color</span></span><b>Paleta</b><span class="d">Black, Bone, Voltage y la rampa Graphite.</span></a>
+      <a href="typography/type-specimens.html"><span class="idx mono"><span>02</span><span>Tipo</span></span><b>Especímenes tipográficos</b><span class="d">Inter y JetBrains Mono, escala y tracking.</span></a>
+      <a href="mockups/landing-axial-hero.html"><span class="idx mono"><span>03</span><span>Mockup</span></span><b>Hero web v1.0</b><span class="d">La landing original, para comparar.</span></a>
+      <a href="https://github.com/axial-labs-ar/axial-labs-branding"><span class="idx mono"><span>04</span><span>Repo</span></span><b>Repositorio</b><span class="d">Tokens, logos, plantillas y el system prompt.</span></a>
+    </nav>
+  </div>
+
+  <footer class="mono"><span>Axial Labs · 2026</span><span>v1.5 · propuesta en revisión</span><span>X 0000 · Y 0000</span></footer>
+</main>
+</body>
+</html>

@@ -5,12 +5,63 @@
 
 This repository is the complete, production-grade brand operating system for Axial Labs. It is not a moodboard. It is an executable system — every file is tokenized, versionable, and AI-generatable.
 
+**Live site:** [axial-labs-ar.github.io/axial-labs-branding](https://axial-labs-ar.github.io/axial-labs-branding/)
+
+---
+
+## BRAND EVOLUTION v1.5 — "TERRAIN" (proposal)
+
+<p>
+  <img src="branding/evolution-v1.5/assets/axial-avatar-topo.svg" width="160" height="160" alt="Topographic avatar, Bone on Black">
+  <img src="branding/evolution-v1.5/assets/axial-avatar-topo-light.svg" width="160" height="160" alt="Topographic avatar, Black on Bone">
+</p>
+
+> Read the terrain. Ship the system.
+
+v1.5 adds one layer to the v1 system: **seeded topographic contours**. Palette, type families, and structure stay the same. Frosted glass is parked for v2.
+
+**See it:** [visual before/after document](https://axial-labs-ar.github.io/axial-labs-branding/branding/evolution-v1.5/brand-evolution-v1.5.html) · [logo in context](https://axial-labs-ar.github.io/axial-labs-branding/branding/evolution-v1.5/avatar-containers.html) · [hero mockup](https://axial-labs-ar.github.io/axial-labs-branding/mockups/landing-terrain-hero.html) · [direction doc](branding/07-evolution-v1.5-terrain.md)
+
+| Element | v1.0 | v1.5 |
+|---------|------|------|
+| Palette | Black, Bone, Voltage, Ion, Plasma, Graphite | Same. New `terrain-*` tokens derived from Graphite |
+| Voltage ≤ 5% | Yes | Yes. At most one Voltage datum contour per composition |
+| Type | Inter + JetBrains Mono, display up to 160 | Same families. Display 200 and 240, tracking -4% |
+| Geometry | Right angles and 45° | Same for structure. Curves allowed only in the terrain layer (z-0) |
+| Axial element | Axis, ticks, crosshair, Mono label | + Index contour with elevation label, survey reticle |
+| Surfaces | Borders, no shadows | Same. Solid panels (Black + 1px border) over terrain |
+| Logo | Solid cross + tick-ruler wordmark | Cross unchanged. + Benchmark mark, topographic avatars, contour-sheet wordmark |
+| Motion | 240 / 600 / 1200ms, axial curve | + Terrain drift (linear, 48s), survey reticle follows the cursor |
+
+**Terrain rules, short version**
+- Always background (z-0), 1px stroke, no fill. Index contour every fifth line.
+- Always paired with orthogonal structure on top (axis, survey grid, or ticks).
+- Generated, never drawn: every piece records its seed (`TERRAIN · SEED 0412`).
+- Body text never sits directly on contours. It goes on a solid panel.
+- QA checklist grows from 12 to 13 points (#13: terrain).
+
+**Logo assets** (`/branding/evolution-v1.5/assets/`)
+- `axial-avatar-topo.svg` / `-light.svg`: monochrome, circle-safe for Instagram, X, and LinkedIn. Use from 96px.
+- `axial-avatar-topo-sm.svg` / `-sm-light.svg`: eight heavier contours for 32–64px.
+- `axial-benchmark-mark.svg`: the cross over a terrain tile, in `currentColor`.
+- `axial-wordmark-terrain.svg`: the wordmark on a contour sheet, for heroes and covers. The v1 wordmark stays the default.
+
+**Regenerate assets**
+
+```bash
+node branding/evolution-v1.5/scripts/generate-assets.mjs
+node branding/evolution-v1.5/scripts/build-preview.mjs
+```
+
+Nothing in `/tokens/` or `/prompts/` changes until v1.5 is approved.
+
 ---
 
 ## WHAT'S IN HERE
 
 ```
 /branding/        Strategy, voice, and assembled brand guidelines
+  /evolution-v1.5/  v1.5 "Terrain" proposal: visual doc, assets, tokens, generator
 /tokens/          Design tokens — the source of truth for every visual decision
 /logos/           SVG logo system (25 files: wordmarks, lockups, icons, monogram)
 /visual-language/ Icons (16), illustrations (8), patterns (5), grid + motion docs
@@ -146,6 +197,7 @@ Templates for common asset types are in `/prompts/`. Each is pre-wired to produc
 See `CHANGELOG.md` for the full release history.
 
 Current release: **v1.0.0** — initial complete brand system.
+In review: **v1.5.0** — "Terrain" proposal (see above).
 
 ---
 
