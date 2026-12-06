@@ -32,29 +32,28 @@ La v1.5 agrega **una sola capa nueva**, el terreno, y deja el material de vidrio
 | Regla Voltage ≤ 5% | Sí | **Sí.** En terreno, solo una curva datum puede ser Voltage |
 | Tipografía | Inter + JetBrains Mono, display hasta 160 | Igual familias. **Display 200 y 240**, tracking -4% en ≥ 160 |
 | Geometría | Ángulos rectos y 45° | Estructura igual. **Excepción:** la capa terrain (z-0) puede ser curva |
-| Elemento axial | Eje, ticks, crosshair, label Mono | + **Curva índice con cota** (`ELEV 0240`) y **retícula survey** |
+| Elemento axial | Eje, ticks, crosshair, label Mono | + **Curva índice con cota** (`ELEV 0240`) y **survey grid** sobre curvas |
 | Superficies | Bordes, sin sombras | **Igual.** Sobre terreno se usan *paneles sólidos*: Axial Black + borde 1px graphite-700 |
 | Radio | 0 en cards, 4px en inputs/chips | Sin cambios |
 | Logo | Cruz sólida + wordmark con regla de ticks | Cruz intacta. + **Benchmark mark** y **avatar topográfico** |
-| Motion | 240 / 600 / 1200ms, curva axial | + **Drift** del terreno (lineal, 48s) y retícula survey que sigue al cursor |
+| Motion | 240 / 600 / 1200ms, curva axial | + **Drift** del terreno (lineal, 48s) |
 
 ## 3. Terrain: reglas de la capa topográfica
 
 1. **Siempre de fondo (z-0).** Nunca compite con el contenido.
 2. **Trazo 1px**, sin relleno. `--terrain-line` para curvas normales, `--terrain-index` cada 5ª curva.
 3. **Curva datum:** como máximo una curva Voltage por composición. Cuenta dentro del 5%.
-4. **Siempre con estructura ortogonal encima:** un eje, una retícula survey o ticks. Terreno sin eje no es Axial.
+4. **Siempre con estructura ortogonal encima:** un eje, un survey grid o ticks. Terreno sin eje no es Axial.
 5. **Cotas en Mono** sobre curvas índice, con un hueco en la línea detrás del número.
 6. **Generado, no dibujado.** Las curvas salen de un campo procedural con seed (`scripts/terrain.mjs`). Cada pieza registra su seed: `TERRAIN · SEED 0412`.
 7. **Densidad:** intervalo entre curvas ≥ 12px (`--terrain-interval`). Si se empasta, subir el intervalo, no bajar el contraste.
 8. **Nunca texto directo sobre curvas.** El texto largo va sobre un panel sólido; los titulares display pueden ir sobre terreno porque su escala los separa del fondo.
 
-## 4. Paneles y retícula survey
+## 4. Paneles
 
 - **Panel:** recorte sólido sobre el terreno. `background: var(--axial-black)` + borde inset 1px `graphite-700`. Sin blur, sin sombra, sin radio. Se usa en nav, cards, slabs de métricas y citas.
 - **Botón secundario:** ghost, fondo Black con borde 1px graphite-500 (Bone al hover).
-- **Retícula survey:** cuatro esquinas graphite-300 de 12px y un crosshair Voltage de 20px. En el hero sigue al cursor (solo en dispositivos con hover) y muestra `X · Y · ELEV` leídos del terreno real. Los chips de texto van fuera del marco, sobre fondo Black. Con `prefers-reduced-motion` queda fija.
-- **Implementación:** `data-survey` en el runtime (`scripts/terrain-runtime.js`). No pinta nada: solo sigue y lee.
+- **Sin retículo ni efectos de cursor.** El punto de interés lo marca la curva datum. Un retículo de lectura que siga al cursor queda para la v2, junto con el vidrio.
 
 ## 5. Evolución por elemento
 

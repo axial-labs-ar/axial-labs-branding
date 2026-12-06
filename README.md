@@ -28,10 +28,10 @@ v1.5 adds one layer to the v1 system: **seeded topographic contours**. Palette, 
 | Voltage ≤ 5% | Yes | Yes. At most one Voltage datum contour per composition |
 | Type | Inter + JetBrains Mono, display up to 160 | Same families. Display 200 and 240, tracking -4% |
 | Geometry | Right angles and 45° | Same for structure. Curves allowed only in the terrain layer (z-0) |
-| Axial element | Axis, ticks, crosshair, Mono label | + Index contour with elevation label, survey reticle |
+| Axial element | Axis, ticks, crosshair, Mono label | + Index contour with elevation label, survey grid over contours |
 | Surfaces | Borders, no shadows | Same. Solid panels (Black + 1px border) over terrain |
 | Logo | Solid cross + tick-ruler wordmark | Cross unchanged. + Benchmark mark, topographic avatars, contour-sheet wordmark |
-| Motion | 240 / 600 / 1200ms, axial curve | + Terrain drift (linear, 48s), survey reticle follows the cursor |
+| Motion | 240 / 600 / 1200ms, axial curve | + Terrain drift (linear, 48s). No cursor effects (moved to v2) |
 
 **Terrain rules, short version**
 - Always background (z-0), 1px stroke, no fill. Index contour every fifth line.

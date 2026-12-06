@@ -39,23 +39,8 @@ a { color: inherit; }
 .mono { font-family: var(--font-mono); font-size: 11px; font-weight: 500; letter-spacing: var(--track-wider); text-transform: uppercase; }
 .wrap { max-width: 1280px; margin: 0 auto; padding: 0 clamp(20px, 5vw, 64px); }
 
-/* ── PANEL + SURVEY RETICLE (v1.5 · no glass) ─────────────────────────── */
+/* ── PANEL (v1.5 · no glass) ───────────────────────────────────────────── */
 .panel { background: var(--axial-black); box-shadow: inset 0 0 0 1px var(--graphite-700); }
-.survey { position: absolute; pointer-events: none; }
-.survey::before { content: ""; position: absolute; inset: 0;
-  background:
-    linear-gradient(var(--graphite-300), var(--graphite-300)) left top / 12px 1px no-repeat,
-    linear-gradient(var(--graphite-300), var(--graphite-300)) left top / 1px 12px no-repeat,
-    linear-gradient(var(--graphite-300), var(--graphite-300)) right top / 12px 1px no-repeat,
-    linear-gradient(var(--graphite-300), var(--graphite-300)) right top / 1px 12px no-repeat,
-    linear-gradient(var(--graphite-300), var(--graphite-300)) left bottom / 12px 1px no-repeat,
-    linear-gradient(var(--graphite-300), var(--graphite-300)) left bottom / 1px 12px no-repeat,
-    linear-gradient(var(--graphite-300), var(--graphite-300)) right bottom / 12px 1px no-repeat,
-    linear-gradient(var(--graphite-300), var(--graphite-300)) right bottom / 1px 12px no-repeat; }
-.survey .reticle::before, .survey .reticle::after { content: ""; position: absolute; background: var(--axial-voltage); }
-.survey .reticle::before { left: 50%; top: calc(50% - 10px); width: 1px; height: 20px; }
-.survey .reticle::after { top: 50%; left: calc(50% - 10px); height: 1px; width: 20px; }
-}
 
 /* ── COVER ─────────────────────────────────────────────────────────────── */
 .cover { position: relative; height: min(100svh, 960px); min-height: 640px; overflow: hidden; border-bottom: 1px solid var(--graphite-700); }
@@ -71,11 +56,6 @@ a { color: inherit; }
 .cover .lead { max-width: 520px; color: var(--graphite-300); font-size: 18px; margin: 0; }
 .cover .eyebrow { color: var(--axial-voltage); margin-bottom: 24px; display: block; }
 .cover .meta { display: flex; gap: 32px; flex-wrap: wrap; color: var(--graphite-400); margin-top: 40px; }
-.reader { position: absolute; width: 200px; height: 140px; right: 12%; top: 22%; z-index: 0; }
-.reader .reticle { position: absolute; inset: 0; }
-.reader [data-readout] { position: absolute; left: 0; bottom: -24px; white-space: nowrap; background: var(--axial-black); padding: 2px 6px; font-family: var(--font-mono); font-size: 11px;
-  letter-spacing: var(--track-wider); color: var(--axial-bone); }
-.reader .tag { position: absolute; left: 0; top: -24px; white-space: nowrap; background: var(--axial-black); padding: 2px 6px; font-family: var(--font-mono); font-size: 11px; letter-spacing: var(--track-wider); color: var(--graphite-300); }
 
 /* ── SECTIONS ─────────────────────────────────────────────────────────── */
 section.chapter { padding: 120px 0 40px; border-bottom: 1px solid var(--graphite-800); }
@@ -219,6 +199,9 @@ img.avatar-tile { border: 1px solid var(--graphite-700); }
 .illo-host { position: relative; width: 100%; height: 420px; }
 .illo-host canvas.bg { position: absolute; inset: 0; width: 100%; height: 100%; }
 .illo-host .axes { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
+/* v1 point marker (dot + Voltage ring), placed in % so it never distorts with the stretched axes */
+.illo-mark { position: absolute; z-index: 2; width: 16px; height: 16px; margin: -8px 0 0 -8px; border-radius: 50%; box-shadow: inset 0 0 0 1px var(--axial-voltage); }
+.illo-mark::after { content: ""; position: absolute; left: 4px; top: 4px; width: 8px; height: 8px; border-radius: 50%; background: var(--axial-bone); }
 
 /* ── APPLICATIONS ─────────────────────────────────────────────────────── */
 .mini-web { width: 100%; aspect-ratio: 16 / 10; position: relative; overflow: hidden; background: var(--axial-black); }
@@ -229,7 +212,6 @@ img.avatar-tile { border: 1px solid var(--graphite-700); }
 .mini-web .ttl { font-family: var(--font-display); font-size: clamp(22px, 2.8vw, 40px); line-height: 0.95; letter-spacing: var(--track-tightest); font-weight: 600; margin: auto 0 12px; max-width: 12ch; }
 .mini-web .sub { font-size: 12px; color: var(--graphite-300); max-width: 36ch; margin-bottom: 16px; }
 .mini-web .axis-l { position: absolute; left: 3%; top: 0; bottom: 0; width: 1px; background: var(--graphite-700); }
-.mini-web .reader { width: 22%; height: 26%; right: 8%; top: auto; bottom: 18%; }
 
 .post { width: 100%; max-width: 420px; aspect-ratio: 4 / 5; position: relative; overflow: hidden; background: var(--axial-black); }
 .post canvas.bg { position: absolute; inset: 0; width: 100%; height: 100%; }
@@ -280,10 +262,6 @@ footer.end { padding: 56px 0 80px; color: var(--graphite-400); display: flex; ju
 <!-- ═══════════════════════════════ 00 · COVER ═══════════════════════════════ -->
 <header class="cover" id="top">
   <canvas class="bg" id="t-cover" data-terrain data-seed="412" data-scale="640" data-levels="26" data-step="7" data-datum="17" data-labels data-drift aria-hidden="true"></canvas>
-  <div class="reader survey" data-survey data-target="t-cover" data-follow aria-hidden="true">
-    <span class="reticle"></span>
-    <span class="tag">SURVEY · BENCHMARK 01</span><span data-readout></span>
-  </div>
   <div class="wrap">
     <nav class="topbar panel" aria-label="Documento">
       <span class="brand"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="10" y="1" width="4" height="22" fill="currentColor"/><rect x="2" y="10" width="20" height="4" fill="currentColor"/></svg>Axial Labs</span>
@@ -331,9 +309,8 @@ footer.end { padding: 56px 0 80px; color: var(--graphite-400); display: flex; ju
     <div class="cell">
       <div class="vis">
         <canvas id="t-concept-datum" data-terrain data-seed="77" data-scale="300" data-levels="18" data-step="4" data-datum="11" aria-hidden="true"></canvas>
-        <div class="reader survey" data-survey data-target="t-concept-datum" style="width:150px;height:110px;left:calc(50% - 75px);top:calc(50% - 55px);right:auto" aria-hidden="true"><span class="reticle"></span></div>
       </div>
-      <div class="txt"><span class="mono">Capa 3 · nueva</span><h3>Datum</h3><p>La respuesta. Una sola curva en Voltage y un retículo de medición marcan el punto que importa.</p></div>
+      <div class="txt"><span class="mono">Capa 3 · nueva</span><h3>Datum</h3><p>La respuesta. Una sola curva en Voltage marca el punto que importa.</p></div>
     </div>
   </div>
 
@@ -346,7 +323,7 @@ footer.end { padding: 56px 0 80px; color: var(--graphite-400); display: flex; ju
       <tr><td>Superficies</td><td>Borde 1px, sin radio</td><td class="keep">Igual. Sobre terreno, los paneles son recortes sólidos Axial Black con borde 1px.</td></tr>
       <tr><td>Display</td><td>Hasta 160px, −2%</td><td class="new">200 y 240px, −4% de tracking. El titular puede pasar detrás de un lente.</td></tr>
       <tr><td>Elemento axial</td><td>Eje, tick, crosshair, label Mono</td><td class="new">+ Curva índice con cota (ELEV 0240) y survey grid.</td></tr>
-      <tr><td>Motion</td><td>240 / 600 / 1200ms</td><td class="new">+ Drift lineal de 48s en el terreno. El retículo sigue al cursor con la curva axial.</td></tr>
+      <tr><td>Motion</td><td>240 / 600 / 1200ms</td><td class="new">+ Drift lineal de 48s en el terreno.</td></tr>
     </tbody>
   </table>
 </div></section>
@@ -512,8 +489,6 @@ footer.end { padding: 56px 0 80px; color: var(--graphite-400); display: flex; ju
             <div class="sw"><div class="chip" style="background:var(--terrain-label)"></div><span class="n">terrain-label</span><span class="h">graphite-500 · Mono</span></div>
             <div class="sw"><div class="chip" style="background:var(--axial-black);box-shadow:inset 0 -2px 0 var(--terrain-datum),inset 0 0 0 1px var(--graphite-700)"></div><span class="n">terrain-datum</span><span class="h">Voltage · máx 1 curva</span></div>
             <div class="sw"><div class="chip" style="background:var(--axial-black);box-shadow:inset 0 0 0 1px var(--graphite-700)"></div><span class="n">panel</span><span class="h">black + borde 700</span></div>
-            <div class="sw"><div class="chip" style="background:var(--axial-voltage)"></div><span class="n">survey reticle</span><span class="h">crosshair Voltage</span></div>
-            <div class="sw"><div class="chip" style="background:var(--graphite-300)"></div><span class="n">survey corners</span><span class="h">graphite-300 · 12px</span></div>
             <div class="sw"><div class="chip" style="background:var(--axial-voltage-dim)"></div><span class="n">terrain-datum-light</span><span class="h">voltage-dim en Bone</span></div>
           </div>
           <div class="ramp" style="grid-template-columns:repeat(4,1fr)"><i style="background:var(--axial-black)"></i><i style="background:var(--graphite-800)"></i><i style="background:var(--graphite-700)"></i><i style="background:var(--axial-voltage);max-width:12px"></i></div>
@@ -675,7 +650,7 @@ footer.end { padding: 56px 0 80px; color: var(--graphite-400); display: flex; ju
     <span class="idx mono">07 / 10 · Ilustración</span>
     <div>
       <h2>Del punto en un plano a la lectura de un terreno.</h2>
-      <p>Las ilustraciones v1 marcan coordenadas en un plano vacío. En la v1.5 el mismo sistema de ejes registra un punto sobre un relieve, y un retículo de medición marca la lectura.</p>
+      <p>Las ilustraciones v1 marcan coordenadas en un plano vacío. En la v1.5 el mismo sistema de ejes registra un punto sobre un relieve.</p>
     </div>
   </div>
   <div class="compare">
@@ -698,9 +673,9 @@ footer.end { padding: 56px 0 80px; color: var(--graphite-400); display: flex; ju
           <g stroke="var(--graphite-400)" stroke-width="1"><line x1="113" y1="376" x2="113" y2="384"/><line x1="178" y1="376" x2="178" y2="384"/><line x1="243" y1="376" x2="243" y2="384"/><line x1="308" y1="376" x2="308" y2="384"/><line x1="373" y1="376" x2="373" y2="384"/><line x1="438" y1="376" x2="438" y2="384"/><line x1="503" y1="376" x2="503" y2="384"/><line x1="44" y1="96" x2="52" y2="96"/><line x1="44" y1="160" x2="52" y2="160"/><line x1="44" y1="224" x2="52" y2="224"/><line x1="44" y1="288" x2="52" y2="288"/></g>
           <g stroke="var(--graphite-400)" stroke-width="1" stroke-dasharray="2 4"><line x1="148" y1="150" x2="148" y2="380"/><line x1="48" y1="150" x2="148" y2="150"/></g>
         </svg>
-        <div class="reader survey" data-survey data-target="t-illo" style="left:calc(25% - 60px);top:calc(36% - 46px);width:200px;height:140px;right:auto" aria-hidden="true"><span class="reticle"></span><span class="tag">BENCHMARK 01</span><span data-readout></span></div>
+        <span class="illo-mark" style="left:24.67%;top:35.71%" aria-hidden="true"></span>
       </div></div>
-      <p class="note">Mismos ejes, ticks y líneas punteadas de la v1. El retículo reemplaza al anillo Voltage como marcador del punto.</p>
+      <p class="note">Mismos ejes, ticks, líneas punteadas y marcador de la v1. Lo nuevo es lo que hay debajo: el punto cae sobre un relieve medido.</p>
     </figure>
   </div>
 </div></section>
@@ -733,7 +708,6 @@ footer.end { padding: 56px 0 80px; color: var(--graphite-400); display: flex; ju
       <figure class="cmp after"><figcaption><span class="ver">v1.5</span><span class="lbl">Evolución</span></figcaption>
         <div class="mini-web" style="box-shadow:inset 0 0 0 1px var(--graphite-700)">
           <canvas class="bg" id="t-web" data-terrain data-seed="412" data-scale="420" data-levels="24" data-step="5" data-datum="17" data-labels data-drift aria-hidden="true"></canvas>
-          <div class="reader survey" data-survey data-target="t-web" data-follow aria-hidden="true"><span class="reticle"></span></div>
           <div class="in">
             <nav class="navx panel"><span class="brand"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="10" y="1" width="4" height="22" fill="currentColor"/><rect x="2" y="10" width="20" height="4" fill="currentColor"/></svg>Axial Labs</span><ul><li>Work</li><li>Services</li><li>Contact</li></ul></nav>
             <span class="mono" style="color:var(--graphite-400);margin-top:auto;font-size:11px">// Engineered identity studio · ELEV 0320</span>
@@ -742,7 +716,7 @@ footer.end { padding: 56px 0 80px; color: var(--graphite-400); display: flex; ju
             <div><span class="btn v2-primary" style="font-size:11px;padding:8px 12px">Start a project →</span></div>
           </div>
         </div>
-        <p class="note">Pasa el cursor sobre el hero: el retículo sigue el puntero.</p>
+        <p class="note">Mismo layout. La nav pasa a panel sólido y el terreno deriva detrás del titular.</p>
       </figure>
     </div>
   </div>
@@ -818,13 +792,13 @@ footer.end { padding: 56px 0 80px; color: var(--graphite-400); display: flex; ju
     <span class="idx mono">09 / 10 · Motion</span>
     <div>
       <h2>Lento como el terreno, preciso como el eje.</h2>
-      <p>Dos velocidades. El terreno deriva de forma lineal, casi imperceptible. El retículo responde con la curva axial. Nada rebota.</p>
+      <p>Una sola velocidad nueva: el terreno deriva de forma lineal, casi imperceptible. Todo lo demás conserva el motion de la v1. Nada rebota.</p>
     </div>
   </div>
   <div class="specs">
     <div><span class="mono">Terrain · drift</span><div class="v">48s · linear</div><p>Las cumbres oscilan ±3% del campo. Solo en hero y portadas. Se pausa fuera de pantalla.</p></div>
-    <div><span class="mono">Survey · follow</span><div class="v">ease-axial · k 0.14</div><p>El retículo persigue al cursor y lee X, Y y la cota del terreno. Táctil: fijo.</p></div>
-    <div><span class="mono">Reduced motion</span><div class="v">Estático</div><p>Terreno congelado en t = 0 y retículo fijo.</p></div>
+    <div><span class="mono">Datum · fijo</span><div class="v">Sin animación</div><p>La curva datum se mueve con el terreno, pero nunca parpadea ni pulsa: es la referencia.</p></div>
+    <div><span class="mono">Reduced motion</span><div class="v">Estático</div><p>Terreno congelado en t = 0.</p></div>
   </div>
 </div></section>
 
