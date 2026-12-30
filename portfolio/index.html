@@ -14,7 +14,6 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,100..900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&display=swap" rel="stylesheet" />
 <link href="https://fonts.googleapis.com/css2?family=Chivo:wght@100..900&display=swap" rel="stylesheet" />
-<link href="https://fonts.googleapis.com/css2?family=Sora:wght@100..800&display=swap" rel="stylesheet" />
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&display=swap" rel="stylesheet" />
 <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&display=swap" rel="stylesheet" />
 <style>
@@ -39,6 +38,16 @@
   --font-mono: 'JetBrains Mono', monospace;
   --ease-out: cubic-bezier(.2, 0, 0, 1);
   --ease-name: cubic-bezier(.16, 1, .3, 1);   /* expo out: arranca rápido y se asienta suave */
+
+  /* v1.5 "Terrain" · branding/evolution-v1.5/tokens/tokens-v1.5-additions.css */
+  --terrain-line: var(--graphite-800);
+  --terrain-line-strong: var(--graphite-700);
+  --terrain-index: var(--graphite-600);
+  --terrain-label: var(--graphite-500);
+  --terrain-datum: var(--axial-voltage);
+  --terrain-interval: 12px;
+  --terrain-drift: 48s;
+  --track-display-xl: -0.04em;
 
   /* EXPLORACIÓN · fuera de paleta, solo para la opción "tinte de marca" */
   --ext-pedidosya: #FA0050;
@@ -180,7 +189,6 @@ a { color: inherit; }
 /* Superficies del navegador con la paleta */
 ::selection { background: var(--axial-voltage); color: var(--axial-black); }
 :focus-visible { outline: 1px solid var(--axial-voltage); outline-offset: 4px; }
-.hud .cta-s::first-letter { color: var(--axial-voltage); }
 .hud .foot { position: absolute; left: 0; right: 0; bottom: 0; height: 76px; background: var(--axial-black); border-top: 1px solid var(--graphite-700); }
 .axis { position: absolute; left: 6cqw; right: 6cqw; top: 6px; height: 64px; }
 .axis .line { position: absolute; left: 0; right: 0; top: 30px; height: 1px; background: var(--graphite-400); transform-origin: left; animation: draw 1.4s var(--ease-out) both .2s; }
@@ -280,7 +288,7 @@ a { color: inherit; }
           mask-image: radial-gradient(circle var(--lr, 16cqw) at var(--mx, 30%) var(--my, 50%), #000 97%, transparent 100%);
 }
 .scale-l { margin-top: 2cqh; font-size: max(15px, 1.7cqw); color: var(--graphite-300); letter-spacing: -.01em; }
-.panel { display: grid; grid-template-columns: 1.1fr 1.3fr 1fr .9fr; border-top: 1px solid var(--graphite-700); }
+.panel { display: grid; grid-template-columns: 1fr 1.25fr 1.2fr .85fr; border-top: 1px solid var(--graphite-700); }
 .panel > div { padding: 2.4cqh 16px 0 0; opacity: clamp(0, calc(var(--r, 0) * 2 - 1), 1); }
 .panel .v { font-size: 14px; line-height: 1.45; }
 
@@ -352,6 +360,64 @@ a { color: inherit; }
   .hint { bottom: 88px; }
 }
 
+/* ==========================================================================
+   v1.5 "Terrain" · curvas de fondo (z-0), contenido encima, texto chico siempre
+   en recortes sólidos. Reglas: branding/07-evolution-v1.5-terrain.md
+   ========================================================================== */
+.terrain { position: absolute; inset: 0; width: 100%; height: 100%; display: block; z-index: 0; pointer-events: none; }
+.h-sec, .h-out { position: relative; overflow: hidden; }
+.h-hero > :not(.terrain), .h-sec > :not(.terrain), .h-out > div { position: relative; z-index: 1; }
+.solid { background: var(--axial-black); box-shadow: inset 0 0 0 1px var(--graphite-700); }
+
+/* Nav: panel sólido flotante sobre el terreno */
+.hud .bar { top: 16px; left: 6cqw; right: 6cqw; padding: 0 16px; border: 0; box-shadow: inset 0 0 0 1px var(--graphite-700); }
+.hud .cta-s { display: inline-flex; align-items: center; gap: 8px; }
+.hud .cta-s svg { width: 12px; height: 12px; }
+.h-hero, .h-sec, .h-grp, .h-out { padding-top: calc(72px + 6cqh); }
+
+/* Display */
+.big { letter-spacing: var(--track-display-xl); }
+.h-out h2 { font-weight: 650; font-size: max(40px, 8cqw); letter-spacing: var(--track-display-xl); line-height: .92; max-width: 11ch; }
+
+/* Los nombres son recortes sólidos: las curvas pasan por detrás de cada letra.
+   paint-order pinta el relleno sobre el trazo y tapa los contornos internos de la fuente variable. */
+.nm .base { color: var(--axial-black); -webkit-text-stroke-width: 2px; paint-order: stroke fill; }
+.h-grp { min-height: 100cqh; }
+
+/* Recortes para texto chico */
+.h-hero .lead { padding: 20px 24px; max-width: calc(30ch + 48px); }
+.h-hero .note { padding: 8px 12px; font-size: 12px; white-space: nowrap; }
+.h-sec .h-meta { align-self: flex-start; padding: 8px 12px; }
+.h-sec .scale-l { width: fit-content; padding: 8px 12px; }
+.h-sec .panel { border-top: 0; }
+.h-sec .panel > div { padding: 20px 24px; opacity: 1; }
+.h-sec .panel > div > * { opacity: clamp(0, calc(var(--r, 0) * 2 - 1), 1); }
+.h-sec .panel > div + div { border-left: 1px solid var(--graphite-700); }
+.out-slab { margin-top: 4cqh; padding: 24px; width: fit-content; max-width: 100%; }
+.out-slab p { margin-top: 0; }
+.out-slab .ctas { margin-top: 24px; }
+.out-foot { border-top: 0; padding: 12px 16px; }
+
+/* Botones v1.5 */
+.btn-primary { background: var(--axial-voltage); color: var(--axial-black); }
+.btn-primary:hover { background: var(--axial-bone); border-color: var(--axial-bone); }
+.btn-ghost { background: var(--axial-black); color: var(--axial-bone); border-color: var(--graphite-500); }
+.btn-ghost:hover { border-color: var(--axial-bone); }
+
+@container (max-width: 600px) {
+  .hud .bar { left: 4cqw; right: 4cqw; padding: 0 12px; }
+  .hud .bar > * { white-space: nowrap; flex: none; }
+  .hud .bar .sp { flex: 1; }
+  .nm { letter-spacing: -.02em; }
+  .nm .base { -webkit-text-stroke-width: 1.4px; }
+  .h-hero .lead { padding: 16px; }
+  .h-sec .panel > div { padding: 12px; }
+  .h-sec .panel > div:nth-child(3) { border-left: 0; }
+  .h-sec .panel > div:nth-child(n+3) { border-top: 1px solid var(--graphite-700); }
+  .h-out h2 { font-size: 14cqw; }
+  .out-slab { padding: 16px; width: auto; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .marq-in, .big .ln > span, .axis .line { animation: none; }
   .nm .ch { transition: none; filter: none; transform: none; opacity: 1; }
@@ -386,18 +452,18 @@ const pad = n => String(n).padStart(2, '0');
 /* ---------- Content (from CV), most recent first ---------- */
 const CO = [
   { name: 'PedidosYa', from: 2023.83, to: 2026.92, period: 'nov 2023 → hoy', loc: 'Argentina', big: true,
-    role: 'Ssr software engineer · fullstack', focus: 'Pagos · cumplimiento PCI', scale: 'Delivery líder en Latinoamérica.', stack: ['React', 'Next.js', 'Kotlin', 'Go'], brand: 'var(--ext-pedidosya)' },
+    role: 'Software Engineer · Fullstack', focus: 'Checkout · Pagos PCI · Grupos Familiares', scale: 'Delivery líder en Latinoamérica.', stack: ['React', 'Next.js', 'Kotlin', 'Go'], seed: 219, brand: 'var(--ext-pedidosya)' },
   { name: 'Mercado Libre', from: 2021.5, to: 2023.83, period: 'jul 2021 → nov 2023', loc: 'Santa Fe', big: true,
-    role: 'Ssr software engineer', focus: 'Front-end a escala · SSR', scale: 'El e-commerce más grande de Latinoamérica.', stack: ['React', 'SSR', 'SASS', 'Node.js', 'TypeScript'], brand: 'var(--ext-mercadolibre)' },
+    role: 'Software Engineer', focus: 'Reservas · Mercado Pago', scale: 'El e-commerce más grande de Latinoamérica.', stack: ['React', 'SSR', 'SASS', 'Node.js', 'TypeScript'], seed: 733, brand: 'var(--ext-mercadolibre)' },
   { name: 'Serfe', from: 2020.33, to: 2021.5, period: 'may 2020 → jul 2021', loc: 'Santo Tomé, Santa Fe',
-    role: 'Ssr full stack developer', focus: 'Clientes del exterior · mentoría', scale: 'Software factory para clientes internacionales.', stack: ['Angular', 'React', 'Node.js', 'PHP'] },
+    role: 'Full Stack Developer', focus: 'Clientes del exterior · mentoría', scale: 'Software factory para clientes internacionales.', stack: ['Angular', 'React', 'Node.js', 'PHP'] },
   { name: 'Musimundo', from: 2019.42, to: 2020.33, period: 'jun 2019 → may 2020', loc: 'Rosario',
-    role: 'Software developer analyst', focus: 'Retail · fullstack', scale: 'Cadena de electro con presencia nacional.', stack: ['Angular', '.NET'] },
+    role: 'Software Developer Analyst', focus: 'Retail · fullstack', scale: 'Cadena de electro con presencia nacional.', stack: ['Angular', '.NET'] },
   { name: 'SNA Europe', from: 2018.42, to: 2019.42, period: 'jun 2018 → jun 2019', loc: 'Santo Tomé, Santa Fe',
-    role: 'IT intern', focus: 'Pasantía IT', scale: 'Herramientas industriales · grupo Snap-on.', stack: [] },
+    role: 'IT Intern', focus: 'Pasantía IT', scale: 'Herramientas industriales · grupo Snap-on.', stack: [] },
 ];
 const NOW = 2026.92, ORIGIN = 2018.42;
-const STATE = { grouped: true, tint: false, hero: 'sora', fx: 'mutacion' };
+const STATE = { grouped: true, tint: false, hero: 'inter', fx: 'mutacion' };
 // Mutación: estilos por los que salta la letra bajo la línea (siempre el mismo carácter)
 const MUT_RESET = { fontFamily: '', fontStyle: '', fontWeight: '', fontStretch: '', textDecoration: '', textTransform: '', color: '' };
 const MUTATIONS = [
@@ -427,6 +493,7 @@ const FX = {
 };
 // base: peso en reposo · amp: cuánto sube al pasar el escaneo (sutil) · tr: tracking
 const HERO_FONTS = {
+  inter:      { label: 'Inter Display',     fam: "'Inter Display', 'Inter'", load: "'Inter'", base: 650, amp: 200, tr: 'var(--track-display-xl)', note: 'Display de Axial v1.5' },
   schibsted:  { label: 'Schibsted Grotesk', fam: "'Schibsted Grotesk'", base: 500, amp: 200, tr: '-.04em',  note: 'Grotesk de diario, firme' },
   instrument: { label: 'Instrument Sans',   fam: "'Instrument Sans'",   base: 450, amp: 200, tr: '-.035em', note: 'Grotesk refinada' },
   epilogue:   { label: 'Epilogue',          fam: "'Epilogue'",          base: 500, amp: 200, tr: '-.04em',  note: 'Grotesk con carácter' },
@@ -448,10 +515,13 @@ function fitName(HH, ratio) {
     const groups = lines.length ? [...lines].map(l => [...l.querySelectorAll('.hl')]) : [[...HH.h1.querySelectorAll('.hl')]];
     const scale = HH.h1.getBoundingClientRect().width / HH.h1.offsetWidth || 1;
     const widest = Math.max(...groups.map(g => (g[g.length - 1].getBoundingClientRect().right - g[0].getBoundingClientRect().left) / scale));
-    if (widest > 0) HH.h1.style.setProperty('--fsc', (ratio * HH.h1.offsetWidth / widest).toFixed(4));
+    if (!(widest > 0)) return;
+    // tope por alto: en ventanas bajas el nombre cede lugar para que la bajada entre en pantalla
+    const px = parseFloat(getComputedStyle(HH.h1).fontSize), maxPx = Math.max(64, (HH.el.clientHeight * 0.84 - 275) / 1.96);
+    HH.h1.style.setProperty('--fsc', Math.min(ratio * HH.h1.offsetWidth / widest, maxPx / px).toFixed(4));
   };
   go();
-  document.fonts.load(`${HH.F.base} 40px ${HH.F.fam}`).then(go);
+  document.fonts.load(`${HH.F.base} 40px ${HH.F.load || HH.F.fam}`).then(go);
 }
 
 const chips = s => s.length ? s.map(x => `<span class="chip">${x}</span>`).join('') : '·';
@@ -489,6 +559,9 @@ function calibrate(unit) {
    Hybrid builder
    ================================================================= */
 let LENSES = [], HEROES = [], SPECS = [];
+/* Terreno: cada composición registra su seed. Solo portada y cierre llevan curva datum y deriva,
+   y van sin cotas: al moverse las curvas, las cotas se reubicaban en cada cuadro. */
+const terrain = (id, seed, extra = '') => `<canvas class="terrain" id="t-${id}" data-terrain data-seed="${seed}" data-scale="720" data-levels="26" data-step="${/drift/.test(extra) ? 10 : 7}" ${extra} aria-hidden="true"></canvas>`;
 const hl = t => [...t].map(c => `<span class="hl">${c === ' ' ? '&nbsp;' : c}</span>`).join('');
 function buildH(el) {
   const Y0 = 2018, Y1 = 2027, X = y => (Y1 - y) / (Y1 - Y0) * 100;   // reversed: hoy a la izquierda
@@ -514,9 +587,10 @@ function buildH(el) {
     const fs = Math.min(24, 86 / (up.length * 0.72)).toFixed(2);
     return `
     <section class="h-sec u" data-k="${k}" ${c.brand ? `data-brand style="--brand:${c.brand}"` : ''}>
-      <div class="h-meta"><b>${pad(k + 1)} / 05</b><span>${c.period}</span><span>${c.loc}</span></div>
-      <div>${nameBlock(up, fs, 2, c.name)}<p class="scale-l">${c.scale}</p></div>
-      <div class="panel">
+      ${c.seed ? terrain(k, c.seed, 'data-labels') : ''}
+      <div class="h-meta solid"><b>${pad(k + 1)} / 05</b><span>${c.period}</span><span>${c.loc}</span></div>
+      <div>${nameBlock(up, fs, 2, c.name)}<p class="scale-l solid">${c.scale}</p></div>
+      <div class="panel solid">
         <div><span class="lbl">Rol</span><p class="v" data-v="${c.role}">${c.role}</p></div>
         <div><span class="lbl">Stack</span><p class="v">${chips(c.stack)}</p></div>
         <div><span class="lbl">Foco</span><p class="v" data-v="${c.focus}">${c.focus}</p></div>
@@ -536,29 +610,35 @@ function buildH(el) {
     : CO.map(sec).join('');
 
   const marq = CO.map(c => c.name.toUpperCase()).join('<em>/</em>') + '<em>/</em>';
+  // al reconstruir (resize) se conservan los canvas: el runtime ya los está observando
+  const kept = [...el.querySelectorAll('canvas[data-terrain]')];
   el.innerHTML = `
   <div class="ov"><div class="hud">
     <div class="bar"><span class="mk">SR</span><span>Santiago Roa</span><span class="sp"></span>
       <button class="mo" type="button" aria-pressed="false" title="Pausar o reanudar el movimiento automático">Pausa</button>
       <span class="read"><span class="idx">00 / 05 · hoy</span><span>T = <b class="t">2026.11</b></span></span>
-      <a class="cta-s" href="https://axial-labs.vercel.app/en" target="_blank" rel="noopener">→ Axial Labs</a></div>
+      <a class="cta-s" href="https://axial-labs.vercel.app/en" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="10" y="1" width="4" height="22"/><rect x="2" y="10" width="20" height="4"/></svg>Axial Labs</a></div>
     <div class="foot"><div class="axis">${axis}<div class="line"></div><div class="cur"></div></div></div>
   </div></div>
   <section class="h-hero hf-${STATE.hero}">
+    ${terrain('hero', 412, 'data-datum="16" data-drift')}
     <h1 class="big fx-${STATE.fx}" aria-label="Santiago Roa" style="${fontStyle(HERO_FONTS[STATE.hero])}"><span class="ln"><span>${hl('Santiago')}</span></span><span class="ln"><span>${hl('Roa')}</span></span><i class="scan" aria-hidden="true"><b class="scan-l">SCAN</b></i></h1>
-    <div class="bottom"><p class="lead">Ocho años construyendo producto en empresas que usás todos los días.</p><span class="mono dim" style="font-size:12px;white-space:nowrap">05 empresas · de hoy hacia atrás ↓</span></div>
+    <div class="bottom"><p class="lead solid">Ocho años construyendo producto en empresas que usás todos los días.</p><span class="mono dim note solid">05 empresas · de hoy hacia atrás ↓</span></div>
   </section>
   <div class="marq"><div class="marq-in">${marq}${marq}</div></div>
   ${body}
   <section class="h-out">
+    ${terrain('out', 126, 'data-datum="21" data-drift')}
     <i class="out-axis" aria-hidden="true"></i>
     <div>
       <h2>Ahora, por cuenta propia</h2>
-      <p>De construir para los líderes de la industria a construir lo mío.</p>
-      <div class="ctas"><a href="https://www.linkedin.com/in/santiagoroa" target="_blank" rel="noopener" class="btn-primary">Charlemos →</a><a href="https://axial-labs.vercel.app/en" target="_blank" rel="noopener" class="btn-ghost">Ver Axial Labs →</a></div>
+      <div class="out-slab solid"><p>De construir para los líderes de la industria a construir lo mío.</p>
+      <div class="ctas"><a href="https://www.linkedin.com/in/santiagoroa" target="_blank" rel="noopener" class="btn-primary">Charlemos →</a><a href="https://axial-labs.vercel.app/en" target="_blank" rel="noopener" class="btn-ghost">Ver Axial Labs →</a></div></div>
     </div>
-    <div class="out-foot"><span>X: 2018.06 · Y: 0 · Origen</span><span>Base · Ing. en sistemas, UTN · 2015 → 2021</span></div>
+    <div class="out-foot solid"><span>X: 2018.06 · Terreno · seed 0126</span><span>Base · Ing. en sistemas, UTN · 2015 → 2021</span></div>
   </section>`;
+
+  kept.forEach(cv => { const n = el.querySelector('#' + cv.id); if (n) n.replaceWith(cv); });
 
   const q = s => el.querySelector(s);
   const cur = q('.cur'), tEl = q('.t'), idxEl = q('.idx'), bands = [...el.querySelectorAll('.band')];
@@ -587,7 +667,10 @@ function buildH(el) {
     hero.addEventListener('mousemove', e => { HH.hover = true; HH.cx = e.clientX; HH.cy = e.clientY; });
     hero.addEventListener('mouseleave', () => { HH.hover = false; });
     HEROES.push(HH);
-    setTimeout(() => hero.classList.add('settled'), reduce ? 0 : 1400);
+    // la máscara se quita cuando la entrada terminó de verdad, no por reloj
+    const lastLn = h1.querySelector('.ln:nth-child(2) > span');
+    if (reduce) hero.classList.add('settled');
+    else lastLn.addEventListener('animationend', () => hero.classList.add('settled'), { once: true });
     fitName(HH, el.clientWidth < 600 ? 0.9 : 0.7);
   }
 
@@ -638,7 +721,7 @@ function buildH(el) {
       else if (enteringGrp) grpSec.querySelectorAll('.row').forEach(calibrate);
     }
     cur.style.left = X(yr) + '%';
-    tEl.textContent = state === 'grp' ? '2018 → 2021' : `${Math.floor(yr)}.${pad(Math.min(12, Math.floor((yr % 1) * 12) + 1))}`;
+    tEl.textContent = state === 'grp' ? (el.clientWidth <= 600 ? '2018–21' : '2018 → 2021') : `${Math.floor(yr)}.${pad(Math.min(12, Math.floor((yr % 1) * 12) + 1))}`;
   };
   el.classList.toggle('tint', STATE.tint);
 }
@@ -682,7 +765,7 @@ function applyFx(HH, L, now) {
       L.n.style.color = `rgba(244, 242, 236, ${(1 - 0.45 * g).toFixed(3)})`;
       break;
     case 'mutacion': {
-      // La letra original (Sora) queda invisible ocupando su lugar; la versión mutada se dibuja
+      // La letra original queda invisible ocupando su lugar; la versión mutada se dibuja
       // encima en una capa absoluta, así otras fuentes no cambian el alto de la línea (sin jitter).
       if (L.c === '\u00a0') break;
       const on = g > 0.5;
@@ -832,6 +915,265 @@ let rz; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() 
     if (target !== undefined) el.scrollTo({ top: target, behavior: reduce ? 'auto' : 'smooth' });
   });
 })();
+</script>
+<script>
+/* TERRAIN-RUNTIME:BEGIN */
+/* AXIAL v1.5+ · Terrain runtime (+ v2 frosted glass) · source: branding/evolution-v1.5/scripts/terrain-runtime.js
+   Inlined into HTML deliverables by scripts/inline-runtime.py. Do not edit the inlined copy. */
+(() => {
+  const root = document.documentElement;
+  const cssv = (n) => getComputedStyle(root).getPropertyValue(n).trim();
+  const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
+
+  function rng(seed) {
+    let a = seed >>> 0;
+    return () => {
+      a = (a + 0x6d2b79f5) | 0;
+      let t = Math.imul(a ^ (a >>> 15), 1 | a);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+  function makeField(seed, n = 9) {
+    const r = rng(seed);
+    const hills = Array.from({ length: n }, (_, i) => ({
+      x: r() * 1.8 - 0.2, y: r() * 1.2 - 0.1, s: 0.12 + r() * 0.28, h: i === 0 ? 1.3 : r() * 1.6 - 0.6,
+    }));
+    const w = Array.from({ length: 3 }, () => ({ fx: 2 + r() * 5, fy: 2 + r() * 5, p: r() * 6.28 }));
+    return (u, v, t = 0) => {
+      let z = 0;
+      for (const k of hills) {
+        const dx = u - k.x - Math.sin(t + k.s * 9) * 0.03, dy = v - k.y - Math.cos(t * 0.8 + k.h * 5) * 0.03;
+        z += k.h * Math.exp(-(dx * dx + dy * dy) / (2 * k.s * k.s));
+      }
+      for (const q of w) z += 0.06 * Math.sin(u * q.fx + q.p + t * 0.5) * Math.cos(v * q.fy - q.p);
+      return z;
+    };
+  }
+  // Marching squares over an arbitrary sampler (px space). Returns [{idx, lv, segs}]
+  function march(sample, W, H, step, levels, min, max) {
+    const cols = Math.ceil(W / step) + 1, rows = Math.ceil(H / step) + 1;
+    const g = new Float32Array(cols * rows);
+    for (let j = 0; j < rows; j++) for (let i = 0; i < cols; i++) g[j * cols + i] = sample(i * step, j * step);
+    const out = [];
+    for (let L = 0; L < levels; L++) {
+      const lv = min + ((L + 0.5) / levels) * (max - min);
+      const s = [];
+      for (let j = 0; j < rows - 1; j++) for (let i = 0; i < cols - 1; i++) {
+        const a = g[j * cols + i], b = g[j * cols + i + 1], c = g[(j + 1) * cols + i + 1], d = g[(j + 1) * cols + i];
+        const k = (a > lv ? 8 : 0) | (b > lv ? 4 : 0) | (c > lv ? 2 : 0) | (d > lv ? 1 : 0);
+        if (k === 0 || k === 15) continue;
+        const x = i * step, y = j * step;
+        const tx = x + step * (lv - a) / (b - a), ry = y + step * (lv - b) / (c - b);
+        const bx = x + step * (lv - d) / (c - d), ly = y + step * (lv - a) / (d - a);
+        switch (k) {
+          case 1: case 14: s.push(x, ly, bx, y + step); break;
+          case 2: case 13: s.push(bx, y + step, x + step, ry); break;
+          case 3: case 12: s.push(x, ly, x + step, ry); break;
+          case 4: case 11: s.push(tx, y, x + step, ry); break;
+          case 5: s.push(x, ly, tx, y, bx, y + step, x + step, ry); break;
+          case 10: s.push(tx, y, x + step, ry, x, ly, bx, y + step); break;
+          case 6: case 9: s.push(tx, y, bx, y + step); break;
+          case 7: case 8: s.push(x, ly, tx, y); break;
+        }
+      }
+      out.push({ idx: L, lv, segs: s });
+    }
+    return out;
+  }
+  const elev = (lv) => String(Math.max(0, Math.round((lv + 0.6) * 200))).padStart(4, '0');
+
+  function palette(theme, bright) {
+    if (bright && theme !== 'light') return { ...palette(theme), line: cssv('--graphite-600'), index: cssv('--graphite-400') };
+    return theme === 'light'
+      ? { bg: cssv('--axial-bone'), line: cssv('--graphite-200'), index: cssv('--graphite-300'), label: cssv('--graphite-500'), datum: cssv('--axial-voltage-dim') }
+      : { bg: cssv('--axial-black'), line: cssv('--terrain-line-strong'), index: cssv('--terrain-index'), label: cssv('--terrain-label'), datum: cssv('--terrain-datum') };
+  }
+
+  function paint(ctx, W, H, lvls, o, pal) {
+    if (!o.transparent) { ctx.fillStyle = pal.bg; ctx.fillRect(0, 0, W, H); } else ctx.clearRect(0, 0, W, H);
+    ctx.lineWidth = o.lineWidth || 1; ctx.lineCap = 'round';
+    const labels = [];
+    for (const l of lvls) {
+      const isDatum = l.idx === o.datum, isIndex = !o.plain && l.idx % 5 === 0;
+      ctx.strokeStyle = isDatum ? pal.datum : isIndex ? pal.index : pal.line;
+      ctx.globalAlpha = o.alpha ?? 1;
+      ctx.beginPath();
+      const s = l.segs;
+      for (let i = 0; i < s.length; i += 4) { ctx.moveTo(s[i], s[i + 1]); ctx.lineTo(s[i + 2], s[i + 3]); }
+      ctx.stroke();
+      if (o.labels && (isIndex || isDatum) && s.length) {
+        const r = rng(o.seed * 31 + l.idx);
+        for (let tries = 0, placed = 0; tries < 40 && placed < 2; tries++) {
+          const i = Math.floor(r() * (s.length / 4)) * 4;
+          const dx = s[i + 2] - s[i], dy = s[i + 3] - s[i + 1];
+          const x = (s[i] + s[i + 2]) / 2, y = (s[i + 1] + s[i + 3]) / 2;
+          if (Math.abs(dy) > Math.abs(dx) * 0.4 || x < 40 || x > W - 60 || y < 24 || y > H - 24) continue;
+          if (labels.some((p) => Math.hypot(p.x - x, p.y - y) < 180)) continue;
+          labels.push({ x, y, t: elev(l.lv), datum: isDatum }); placed++;
+        }
+      }
+    }
+    ctx.globalAlpha = 1;
+    if (labels.length) {
+      ctx.font = '500 10px "JetBrains Mono", monospace';
+      ctx.textBaseline = 'middle';
+      for (const p of labels) {
+        const w = ctx.measureText(p.t).width + 8;
+        ctx.fillStyle = pal.bg; ctx.fillRect(p.x - w / 2, p.y - 7, w, 14);
+        ctx.fillStyle = p.datum ? pal.datum : pal.label; ctx.fillText(p.t, p.x - w / 2 + 4, p.y + 0.5);
+      }
+    }
+  }
+
+  const terrains = new Map();          // id → Terrain
+  const terrainByCanvas = new Map();   // canvas → Terrain
+  const glasses = [];
+  class Terrain {
+    constructor(cv) {
+      const d = cv.dataset;
+      this.cv = cv; this.ctx = cv.getContext('2d');
+      this.o = {
+        seed: +(d.seed || 412), scale: +(d.scale || 620), levels: +(d.levels || 24), step: +(d.step || 6),
+        min: +(d.min || -0.6), max: +(d.max || 1.6), datum: d.datum === undefined ? -1 : +d.datum,
+        labels: 'labels' in d, drift: 'drift' in d, theme: d.theme || 'dark', ox: +(d.ox || 0), oy: +(d.oy || 0),
+        alpha: d.alpha ? +d.alpha : 1, transparent: 'transparent' in d, bright: 'bright' in d, plain: 'plain' in d,
+      };
+      this.F = makeField(this.o.seed);
+      this.t = 0; this.visible = false;
+      if (cv.id) terrains.set(cv.id, this);
+      terrainByCanvas.set(cv, this);
+      new ResizeObserver(() => this.resize()).observe(cv);
+      new IntersectionObserver(([e]) => { this.visible = e.isIntersecting; if (this.visible) this.draw(); }).observe(cv);
+    }
+    sample = (x, y) => this.F((x + this.o.ox) / this.o.scale, (y + this.o.oy) / this.o.scale, this.t);
+    resize() {
+      const r = (this.cv || this.el).getBoundingClientRect(), dpr = Math.min(devicePixelRatio || 1, 2);
+      this.W = r.width; this.H = r.height;
+      if (this.survey) { this.draw(); return; }
+      this.cv.width = Math.round(r.width * dpr); this.cv.height = Math.round(r.height * dpr);
+      this.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      this.draw();
+    }
+    draw() {
+      if (!this.W || !this.visible) return;
+      const o = this.o;
+      paint(this.ctx, this.W, this.H, march(this.sample, this.W, this.H, o.step, o.levels, o.min, o.max), o, palette(o.theme, o.bright));
+      glasses.forEach((g) => { if (g.T === this) g.draw(); });
+    }
+  }
+
+  /* Glass (frosted): the terrain behind a .lens panel is redrawn thick and diffused (CSS blur on the
+     canvas), so contours read as soft bands of light under the grain. */
+  class Glass {
+    constructor(el) {
+      this.el = el;
+      // v1.5 survey reticle: follows + reads out, paints nothing (no glass)
+      this.survey = 'survey' in el.dataset;
+      if (!this.survey) {
+        this.cv = el.querySelector(':scope > canvas');
+        if (!this.cv) { this.cv = document.createElement('canvas'); el.prepend(this.cv); }
+        this.cv.classList.add('glass-cv'); this.cv.setAttribute('aria-hidden', 'true');
+        this.ctx = this.cv.getContext('2d');
+      }
+      this.out = el.querySelector('[data-readout]');
+      this.follow = 'follow' in el.dataset;
+      this.T = this.findStatic();
+      this.dynamic = !this.T; // e.g. a fixed nav: pick whichever terrain is under it
+      glasses.push(this);
+      new ResizeObserver(() => this.resize()).observe(this.cv || this.el);
+      if (this.follow && this.T && matchMedia('(hover: hover)').matches) this.bindFollow();
+    }
+    findStatic() {
+      if (this.el.dataset.target) return terrains.get(this.el.dataset.target);
+      for (let a = this.el.parentElement; a; a = a.parentElement) {
+        const c = a.querySelector(':scope > canvas[data-terrain]');
+        if (c) return terrainByCanvas.get(c);
+      }
+      return null;
+    }
+    pickDynamic() {
+      const r = this.el.getBoundingClientRect(), cy = r.top + r.height / 2;
+      for (const T of terrainByCanvas.values()) {
+        const tr = T.cv.getBoundingClientRect();
+        if (cy >= tr.top && cy <= tr.bottom) return T;
+      }
+      return null;
+    }
+    bindFollow() {
+      const host = this.T.cv.parentElement;
+      let tx = 0, ty = 0;
+      const step = () => {
+        const maxX = host.clientWidth - this.el.offsetWidth - 8, maxY = host.clientHeight - this.el.offsetHeight - 8;
+        const cx = this.el.offsetLeft, cy = this.el.offsetTop;
+        const nx = Math.max(8, Math.min(maxX, tx)), ny = Math.max(8, Math.min(maxY, ty));
+        const k = reduceMotion.matches ? 1 : 0.14;
+        const x = cx + (nx - cx) * k, y = cy + (ny - cy) * k;
+        Object.assign(this.el.style, { left: Math.round(x) + 'px', top: Math.round(y) + 'px', right: 'auto', bottom: 'auto' });
+        this.draw();
+        this.raf = Math.abs(nx - x) + Math.abs(ny - y) > 0.5 ? requestAnimationFrame(step) : 0;
+      };
+      host.addEventListener('pointermove', (e) => {
+        const r = host.getBoundingClientRect();
+        tx = e.clientX - r.left - this.el.offsetWidth / 2; ty = e.clientY - r.top - this.el.offsetHeight / 2;
+        if (!this.raf) this.raf = requestAnimationFrame(step);
+      });
+    }
+    resize() {
+      const r = (this.cv || this.el).getBoundingClientRect(), dpr = Math.min(devicePixelRatio || 1, 2);
+      this.W = r.width; this.H = r.height;
+      if (this.survey) { this.draw(); return; }
+      this.cv.width = Math.round(r.width * dpr); this.cv.height = Math.round(r.height * dpr);
+      this.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      this.draw();
+    }
+    draw() {
+      if (this.dynamic) this.T = this.pickDynamic();
+      const T = this.T;
+      if (!this.W) return;
+      if (!T || !T.W) { if (this.ctx) this.ctx.clearRect(0, 0, this.W, this.H); return; }
+      const tr = T.cv.getBoundingClientRect(), cr = (this.cv || this.el).getBoundingClientRect();
+      const ox = cr.left - tr.left, oy = cr.top - tr.top;
+      if (this.survey) { this.readout(T, ox, oy); return; }
+      const base = palette(T.o.theme);
+      const lvls = march((x, y) => T.sample(ox + x, oy + y), this.W, this.H, 6, T.o.levels, T.o.min, T.o.max);
+      const o = { ...T.o, labels: false, transparent: true, lineWidth: 3 };
+      const pal = { ...base, line: 'rgba(244, 242, 236, 0.16)', index: 'rgba(244, 242, 236, 0.34)' };
+      paint(this.ctx, this.W, this.H, lvls, o, pal);
+      this.readout(T, ox, oy);
+    }
+    readout(T, ox, oy) {
+      if (this.out) {
+        const cx = ox + this.W / 2, cy = oy + this.H / 2;
+        this.out.textContent = `X ${String(Math.round(cx)).padStart(4, '0')} · Y ${String(Math.round(cy)).padStart(4, '0')} · ELEV ${elev(T.sample(cx, cy))}`;
+      }
+    }
+  }
+
+  function boot() {
+    document.querySelectorAll('canvas[data-terrain]').forEach((cv) => new Terrain(cv));
+    document.querySelectorAll('[data-glass], [data-survey]').forEach((el) => new Glass(el));
+    // dynamic glass (fixed nav) re-reads the terrain beneath it on scroll
+    let ticking = false;
+    addEventListener('scroll', () => {
+      if (ticking) return; ticking = true;
+      requestAnimationFrame(() => { ticking = false; glasses.forEach((g) => g.dynamic && g.draw()); });
+    }, { passive: true });
+    // drift loop (~30fps), only for visible drifting terrains
+    let last = 0;
+    const loop = (now) => {
+      requestAnimationFrame(loop);
+      if (reduceMotion.matches || root.classList.contains('motion-paused') || now - last < 33) return;
+      const dt = (now - last) / 1000; last = now;
+      const period = parseFloat(cssv('--terrain-drift')) || 48;
+      terrains.forEach((T) => { if (T.o.drift && T.visible) { T.t += Math.min(dt, 0.1) * (6.283 / period); T.draw(); } });
+      terrainByCanvas.forEach((T) => { if (!T.cv.id && T.o.drift && T.visible) { T.t += Math.min(dt, 0.1) * (6.283 / period); T.draw(); } });
+    };
+    requestAnimationFrame(loop);
+  }
+  (document.fonts ? document.fonts.ready : Promise.resolve()).then(boot);
+})();
+/* TERRAIN-RUNTIME:END */
 </script>
 </body>
 </html>

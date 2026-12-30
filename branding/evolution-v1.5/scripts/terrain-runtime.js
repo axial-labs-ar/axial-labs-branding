@@ -244,7 +244,7 @@
     let last = 0;
     const loop = (now) => {
       requestAnimationFrame(loop);
-      if (reduceMotion.matches || now - last < 33) return;
+      if (reduceMotion.matches || root.classList.contains('motion-paused') || now - last < 33) return;
       const dt = (now - last) / 1000; last = now;
       const period = parseFloat(cssv('--terrain-drift')) || 48;
       terrains.forEach((T) => { if (T.o.drift && T.visible) { T.t += Math.min(dt, 0.1) * (6.283 / period); T.draw(); } });
