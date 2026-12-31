@@ -209,4 +209,4 @@ In review: **v1.5.0** — "Terrain" proposal (see above).
 
 ---
 
-*Axial Labs · Engineered identity studio · axiallabs.com*
+*Axial Labs · Engineered identity studio · axiallabs.dev*

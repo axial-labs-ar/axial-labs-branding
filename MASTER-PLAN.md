@@ -550,7 +550,7 @@ After generating the pages above, extract recurring components into `/html/compo
 - **Slide 2** — title card with mono index `01 / 09`.
 - **Slides 3–8** — content (one idea per slide).
 - **Slide 9** — summary / takeaway.
-- **Slide 10** — CTA + axiallabs.com URL + icon mark.
+- **Slide 10** — CTA + axiallabs.dev URL + icon mark.
 
 ### 8.3 Typography layouts (recurring patterns)
 
@@ -1103,7 +1103,7 @@ in a single response.
    3-8. One idea per slide. Use varied layouts: Display Center, Editorial Left,
    Mono Grid, Number Lockup. Never the same layout twice in a row.
 3. Summary / takeaway.
-4. CTA + axiallabs.com URL + icon mark.
+4. CTA + axiallabs.dev URL + icon mark.
 
 # Consistency
 
@@ -1418,7 +1418,7 @@ Everything in MVP, plus:
 
 - Photography & art direction doc.
 - Voice/tone playbook with 50+ written examples.
-- Customer-facing brand guidelines microsite (`brand.axiallabs.com`).
+- Customer-facing brand guidelines microsite (`brand.axiallabs.dev`).
 - Internal onboarding doc for new contractors / employees.
 
 **Merch / physical**

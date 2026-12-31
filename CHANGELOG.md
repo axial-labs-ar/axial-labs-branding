@@ -4,6 +4,12 @@ _Axial Labs Brand System_
 
 ---
 
+## Unreleased — Domain update
+
+- Website domain is now `axiallabs.dev` across social assets, email signature, document templates, mockups, portfolio links, and docs.
+
+---
+
 ## Unreleased — v1.5 proposal "Terrain"
 
 _Draft for review. Nothing in `/tokens/` or `/prompts/` changes until approved._
@@ -93,7 +99,7 @@ Low-priority items deferred from Phase 3:
 
 Phase 4 deferred:
 
-- Brand guidelines microsite (`brand.axiallabs.com`)
+- Brand guidelines microsite (`brand.axiallabs.dev`)
 - Photography and art direction doc
 - Tokens npm package (`@axiallabs/tokens`)
 - CI pipeline for token rebuilds on JSON change

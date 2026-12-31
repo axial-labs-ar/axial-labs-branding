@@ -1,5 +1,5 @@
 # AXIAL LABS — WEB IMPLEMENTATION PLAN
-*v0.2 · 2026-05-11 · target: axiallabs.com marketing site*
+*v0.2 · 2026-05-11 · target: axiallabs.dev marketing site*
 
 > Port the existing Axial Labs brand system into a production Next.js 15 App Router site, reusing tokens and HTML mockups as the source of truth. Dark-only, bilingual (en/es), and scoped to what we can credibly ship on day one.
 
@@ -365,10 +365,10 @@ Pulled from the existing repo into `messages/*.json` and `src/content/`:
 | Pressure to add a portfolio "Work" section before there's real work. | Explicit non-goal in §1. Revisit only when real case studies exist. |
 
 ### Open questions
-1. **Domain & analytics**: confirm `axiallabs.com` is registered and DNS-ready for Vercel.
+1. **Domain & analytics**: confirm `axiallabs.dev` is registered and DNS-ready for Vercel.
 2. **Email provider**: confirm Resend for `/api/contact`.
 3. **Default locale**: confirm `en` is the default (Accept-Language fallback). Acceptable alternatives: `es` (if primary market is Spanish-speaking) or geolocation-based.
-4. **Locale URL strategy**: confirm sub-paths `/en` and `/es` (recommended) vs. domain-based (`en.axiallabs.com`).
+4. **Locale URL strategy**: confirm sub-paths `/en` and `/es` (recommended) vs. domain-based (`en.axiallabs.dev`).
 
 ---
 

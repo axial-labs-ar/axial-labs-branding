@@ -14,7 +14,7 @@
 <text font-family="'Inter', system-ui, sans-serif" font-weight="400" font-size="22" fill="#B5B9C2" x="64" y="460">Why we treat brand as infrastructure.</text>
 <line x1="1024" y1="80" x2="1024" y2="554" stroke="#C6F24E" stroke-width="1" stroke-linecap="square"/>
 <circle cx="1024" cy="554" r="6" fill="#C6F24E"/>
-<text font-family="'JetBrains Mono', monospace" font-weight="400" font-size="18" letter-spacing="0.06em" fill="#878C97" x="1136" y="580" text-anchor="end">AXIALLABS.COM</text>
+<text font-family="'JetBrains Mono', monospace" font-weight="400" font-size="18" letter-spacing="0.06em" fill="#878C97" x="1136" y="580" text-anchor="end">AXIALLABS.DEV</text>
 <g transform="translate(1096, 544)">
   <rect x="10" y="1" width="4" height="22" fill="#F4F2EC" transform="scale(1.333)"/>
   <rect x="2" y="10" width="20" height="4" fill="#F4F2EC" transform="scale(1.333)"/>
